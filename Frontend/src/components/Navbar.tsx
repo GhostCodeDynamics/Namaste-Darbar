@@ -1,15 +1,16 @@
 import { useEffect, useState } from 'react';
 import { Menu, Phone, X } from 'lucide-react';
 import { RESTAURANT_INFO } from '../data/restaurant';
+import { Link } from '../lib/router';
 import { BrandLogo } from './BrandLogo';
 
 const NAV_LINKS = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Menu', href: '#menu' },
-  { label: 'Gallery', href: '#gallery' },
-  { label: 'Reviews', href: '#reviews' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/#about' },
+  { label: 'Menu', href: '/menu' },
+  { label: 'Gallery', href: '/#gallery' },
+  { label: 'Reviews', href: '/#reviews' },
+  { label: 'Contact', href: '/#contact' },
 ];
 
 export function Navbar() {
@@ -48,14 +49,14 @@ export function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-[74px] flex items-center justify-between gap-6 lg:gap-8">
         {/* Zone 1: Circular Official Logo + Clean Single-Line Wordmark */}
-        <a
-          href="#home"
+        <Link
+          href="/"
           onClick={handleLinkClick}
           className="inline-flex items-center gap-3 font-serif text-lg sm:text-xl font-semibold tracking-tight text-[#161412] hover:text-[#C83226] transition-colors whitespace-nowrap shrink-0"
         >
           <BrandLogo size="sm" />
           <span>Namaste Darbar</span>
-        </a>
+        </Link>
 
         {/* Zone 2: Clean Single-Line Navigation Links */}
         <nav
@@ -63,13 +64,13 @@ export function Navbar() {
           className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#5C5650]"
         >
           {NAV_LINKS.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               className="relative py-1 whitespace-nowrap shrink-0 hover:text-[#161412] transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:w-0 after:bg-[#C83226] after:transition-all after:duration-200 hover:after:w-full"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -111,14 +112,14 @@ export function Navbar() {
         >
           <nav aria-label="Mobile navigation" className="flex flex-col divide-y divide-black/[0.06]">
             {NAV_LINKS.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 onClick={handleLinkClick}
                 className="py-3.5 text-base font-medium text-[#161412] hover:text-[#C83226] transition-colors"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
 

@@ -1,9 +1,13 @@
 import { useEffect, useState } from 'react';
 import { GooglePlaceProvider } from './context/GooglePlaceContext';
+import { useRoute } from './lib/router';
 import { Home } from './pages/Home';
+import { MenuPage } from './pages/MenuPage';
+import { QrRedirect } from './pages/QrRedirect';
 
 export default function App() {
   const [mapsQuotaExceeded, setMapsQuotaExceeded] = useState(false);
+  const path = useRoute();
 
   useEffect(() => {
     const handleQuotaExceeded = () => {
@@ -12,6 +16,14 @@ export default function App() {
     window.addEventListener('gmp-quota-exceeded', handleQuotaExceeded);
     return () => window.removeEventListener('gmp-quota-exceeded', handleQuotaExceeded);
   }, []);
+
+  const page = path.startsWith('/q/') ? (
+    <QrRedirect slug={path.slice(3)} />
+  ) : path === '/menu' ? (
+    <MenuPage />
+  ) : (
+    <Home />
+  );
 
   return (
     <GooglePlaceProvider>
@@ -34,7 +46,7 @@ export default function App() {
           </span>
         </div>
       )}
-      <Home />
+      {page}
     </GooglePlaceProvider>
   );
 }

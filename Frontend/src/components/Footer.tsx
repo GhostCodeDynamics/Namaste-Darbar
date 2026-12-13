@@ -1,15 +1,16 @@
 import { Instagram, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { buildWhatsAppUrl, RESTAURANT_INFO, WHATSAPP_MESSAGES } from '../data/restaurant';
+import { Link } from '../lib/router';
 import { BrandLogo } from './BrandLogo';
 
 const QUICK_LINKS = [
-  { label: 'Home', href: '#home' },
-  { label: 'About Us', href: '#about' },
-  { label: 'Featured Menu', href: '#menu' },
-  { label: 'Gallery', href: '#gallery' },
-  { label: 'Guest Reviews', href: '#reviews' },
-  { label: 'Reserve a Table', href: '#reservation' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', href: '/' },
+  { label: 'About Us', href: '/#about' },
+  { label: 'Full Menu', href: '/menu' },
+  { label: 'Gallery', href: '/#gallery' },
+  { label: 'Guest Reviews', href: '/#reviews' },
+  { label: 'Reserve a Table', href: '/#reservation' },
+  { label: 'Contact', href: '/#contact' },
 ];
 
 export function Footer() {
@@ -19,7 +20,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Brand Column — Pairs Seamlessly with Black & Gold Circular Logo */}
           <div className="lg:col-span-4">
-            <a href="#home" className="inline-flex items-center gap-3.5 group">
+            <Link href="/" className="inline-flex items-center gap-3.5 group">
               <BrandLogo size="md" />
               <div>
                 <span className="block font-serif text-2xl font-semibold text-white group-hover:text-[#F2B84B] transition-colors">
@@ -29,7 +30,7 @@ export function Footer() {
                   {RESTAURANT_INFO.tagline}
                 </span>
               </div>
-            </a>
+            </Link>
 
             <p className="mt-4 text-sm text-white/70 leading-relaxed max-w-sm">
               {RESTAURANT_INFO.officialSubtitle} in {RESTAURANT_INFO.shortLocation}. Serving
@@ -74,9 +75,9 @@ export function Footer() {
             <ul className="space-y-2.5 text-sm text-white/80">
               {QUICK_LINKS.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className="hover:text-[#F2B84B] transition-colors">
+                  <Link href={link.href} className="hover:text-[#F2B84B] transition-colors">
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

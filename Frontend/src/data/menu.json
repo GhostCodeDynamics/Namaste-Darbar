@@ -1,0 +1,1768 @@
+{
+  "currency": "INR",
+  "updatedAt": "2026-12-13T00:00:00.000Z",
+  "note": "Prices exactly as printed on the restaurant menu. Where two prices are shown (e.g. 180 / 100) the first is dry / full and the second is gravy / half - confirm with staff.",
+  "categories": [
+    {
+      "id": "soup",
+      "name": "Soup",
+      "items": [
+        {
+          "id": "veg-manchow-soup",
+          "name": "Veg Manchow Soup",
+          "price": "80",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "hot-and-sour-soup",
+          "name": "Hot & Sour Soup",
+          "price": "100",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "chicken-soup",
+          "name": "Chicken Soup",
+          "price": "140",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "starter",
+      "name": "Starter",
+      "items": [
+        {
+          "id": "chicken-lollipop-6pc",
+          "name": "Chicken Lollipop (6pc.)",
+          "price": "250",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": true,
+          "description": ""
+        },
+        {
+          "id": "chicken-manchurian",
+          "name": "Chicken Manchurian",
+          "price": "180 / 100",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "veg-manchurian-dry",
+          "name": "Veg Manchurian (Dry)",
+          "price": "150 / 90",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "veg-manchurian-gravy",
+          "name": "Veg Manchurian (Gravy)",
+          "price": "160 / 100",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "paneer-manchurian",
+          "name": "Paneer Manchurian",
+          "price": "180 / 100",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "paneer-chilli-8pcs",
+          "name": "Paneer Chilli (8Pcs.)",
+          "price": "150 / 100",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "chicken-chilli-8pcs",
+          "name": "Chicken Chilli (8Pcs.)",
+          "price": "170 / 110",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": true,
+          "description": ""
+        },
+        {
+          "id": "mushroom-chilli",
+          "name": "Mushroom Chilli",
+          "price": "170 / 110",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "babycorn-chilli",
+          "name": "Babycorn Chilli",
+          "price": "170 / 110",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "paneer-chilli-gravy",
+          "name": "Paneer Chilli Gravy",
+          "price": "160 / 100",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "chicken-chilli-gravy",
+          "name": "Chicken Chilli Gravy",
+          "price": "180 / 120",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "pakora",
+      "name": "Pakora",
+      "items": [
+        {
+          "id": "onion-pakora",
+          "name": "Onion Pakora",
+          "price": "80",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "veg-pakora",
+          "name": "Veg Pakora",
+          "price": "100",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "paneer-pakora",
+          "name": "Paneer Pakora",
+          "price": "120",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "mushroom-pakora",
+          "name": "Mushroom Pakora",
+          "price": "120",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "chicken-pakora",
+          "name": "Chicken Pakora",
+          "price": "140",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "egg-pakora-4pc",
+          "name": "Egg Pakora (4pc.)",
+          "price": "140",
+          "dietary": "egg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "chicken-fry",
+          "name": "Chicken Fry",
+          "price": "160",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "roll",
+      "name": "Roll",
+      "items": [
+        {
+          "id": "veg-roll",
+          "name": "Veg Roll",
+          "price": "50",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "egg-roll",
+          "name": "Egg Roll",
+          "price": "50",
+          "dietary": "egg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "double-egg-roll",
+          "name": "Double Egg Roll",
+          "price": "60",
+          "dietary": "egg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "paneer-roll",
+          "name": "Paneer Roll",
+          "price": "80",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "mushroom-roll",
+          "name": "Mushroom Roll",
+          "price": "80",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "egg-chicken-roll-single",
+          "name": "Egg Chicken Roll (Single)",
+          "price": "90",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "plain-chicken-roll",
+          "name": "Plain Chicken Roll",
+          "price": "90",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "egg-paneer-roll-double",
+          "name": "Egg Paneer Roll (Double)",
+          "price": "100",
+          "dietary": "egg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "egg-chicken-roll-double",
+          "name": "Egg Chicken Roll (Double)",
+          "price": "100",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "burger-and-fries",
+      "name": "Burger & Fries",
+      "items": [
+        {
+          "id": "veg-burger",
+          "name": "Veg Burger",
+          "price": "50",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "paneer-burger",
+          "name": "Paneer Burger",
+          "price": "70",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "chicken-burger",
+          "name": "Chicken Burger",
+          "price": "80",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "french-fries",
+          "name": "French Fries",
+          "price": "100",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "pasta",
+      "name": "Pasta",
+      "items": [
+        {
+          "id": "veg-pasta",
+          "name": "Veg Pasta",
+          "price": "90",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "paneer-pasta",
+          "name": "Paneer Pasta",
+          "price": "120",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "white-sauce-veg-pasta",
+          "name": "White Sauce (Veg Pasta)",
+          "price": "120",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "egg-pasta",
+          "name": "Egg Pasta",
+          "price": "100",
+          "dietary": "egg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "chicken-pasta",
+          "name": "Chicken Pasta",
+          "price": "120",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "babycorn-pasta",
+          "name": "Babycorn Pasta",
+          "price": "120",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "white-sauce-paneer-pasta",
+          "name": "White Sauce (Paneer Pasta)",
+          "price": "140",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "white-sauce-chicken-pasta",
+          "name": "White Sauce (Chicken Pasta)",
+          "price": "140",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "mix-pasta",
+          "name": "Mix Pasta",
+          "price": "150",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "white-sauce-mix-pasta",
+          "name": "White Sauce (Mix Pasta)",
+          "price": "160",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "65",
+      "name": "65",
+      "items": [
+        {
+          "id": "soyabean-65",
+          "name": "Soyabean 65",
+          "price": "150",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "veg-65",
+          "name": "Veg 65",
+          "price": "170",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "paneer-65",
+          "name": "Paneer 65",
+          "price": "180",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "mushroom-65",
+          "name": "Mushroom 65",
+          "price": "180",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "babycorn-65",
+          "name": "Babycorn 65",
+          "price": "180",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "chicken-65",
+          "name": "Chicken 65",
+          "price": "180",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "chowmein",
+      "name": "Chowmein",
+      "items": [
+        {
+          "id": "veg-chowmein",
+          "name": "Veg Chowmein",
+          "price": "100 / 70",
+          "dietary": "veg",
+          "available": true,
+          "featured": true,
+          "description": ""
+        },
+        {
+          "id": "schezwan-veg-chowmein",
+          "name": "Schezwan Veg Chowmein",
+          "price": "110",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "paneer-chowmein",
+          "name": "Paneer Chowmein",
+          "price": "120 / 80",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "schezwan-paneer-chowmein",
+          "name": "Schezwan Paneer Chowmein",
+          "price": "140",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "egg-chowmein",
+          "name": "Egg Chowmein",
+          "price": "120",
+          "dietary": "egg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "schezwan-egg-chowmein",
+          "name": "Schezwan Egg Chowmein",
+          "price": "130",
+          "dietary": "egg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "chicken-chowmein",
+          "name": "Chicken Chowmein",
+          "price": "140",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "schezwan-chicken-chowmein",
+          "name": "Schezwan Chicken Chowmein",
+          "price": "150",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "mushroom-chowmein",
+          "name": "Mushroom Chowmein",
+          "price": "120",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "schezwan-mushroom-chowmein",
+          "name": "Schezwan Mushroom Chowmein",
+          "price": "140",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "babycorn-chowmein",
+          "name": "Babycorn Chowmein",
+          "price": "130",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "schezwan-babycorn-chowmein",
+          "name": "Schezwan Babycorn Chowmein",
+          "price": "140",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "mix-chowmein",
+          "name": "Mix Chowmein",
+          "price": "150",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "schezwan-mix-chowmein",
+          "name": "Schezwan Mix Chowmein",
+          "price": "160",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "egg-chicken-chowmein",
+          "name": "Egg Chicken Chowmein",
+          "price": "150",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "chinese",
+      "name": "Chinese",
+      "items": [
+        {
+          "id": "soyabean-manchurian-dry-gravy",
+          "name": "Soyabean Manchurian (Dry+Gravy)",
+          "price": "100 / 120",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "soyabean-chilli-dry-gravy",
+          "name": "Soyabean Chilli (Dry+Gravy)",
+          "price": "180 / 120",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "mushroom-chilli-gravy",
+          "name": "Mushroom Chilli Gravy",
+          "price": "180 / 120",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "potato-chilli",
+          "name": "Potato Chilli",
+          "price": "180",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "babycorn-manchurian",
+          "name": "Babycorn Manchurian",
+          "price": "180",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "babycorn-crispy",
+          "name": "Babycorn Crispy",
+          "price": "180",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "dragon-chicken",
+          "name": "Dragon Chicken",
+          "price": "180",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "chinese-combo",
+      "name": "Chinese Combo",
+      "items": [
+        {
+          "id": "chinese-platter",
+          "name": "Chinese Platter",
+          "price": "180",
+          "dietary": "veg",
+          "available": true,
+          "featured": true,
+          "description": "Chilli Paneer, Noodles, Manchurian & Fried Rice"
+        }
+      ]
+    },
+    {
+      "id": "tandoor",
+      "name": "Tandoor",
+      "items": [
+        {
+          "id": "tandoori-roti",
+          "name": "Tandoori Roti",
+          "price": "20",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "tandoori-roti-butter",
+          "name": "Tandoori Roti Butter",
+          "price": "25",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "plain-naan",
+          "name": "Plain Naan",
+          "price": "35",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "butter-naan",
+          "name": "Butter Naan",
+          "price": "40",
+          "dietary": "veg",
+          "available": true,
+          "featured": true,
+          "description": ""
+        },
+        {
+          "id": "aloo-kulcha",
+          "name": "Aloo Kulcha",
+          "price": "40",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "onion-kulcha",
+          "name": "Onion Kulcha",
+          "price": "40",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "lachha-paratha-tandoor",
+          "name": "Lachha Paratha (Tandoor)",
+          "price": "40",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "lachha-paratha-butter-tandoor",
+          "name": "Lachha Paratha Butter (Tandoor)",
+          "price": "45",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "garlic-naan",
+          "name": "Garlic Naan",
+          "price": "50",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "paneer-kulcha",
+          "name": "Paneer Kulcha",
+          "price": "70",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "paneer-tikka-8pcs",
+          "name": "Paneer Tikka (8Pcs.)",
+          "price": "180",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "chicken-tikka-8pcs",
+          "name": "Chicken Tikka (8Pcs.)",
+          "price": "200",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "chicken-tandoori-full",
+          "name": "Chicken Tandoori Full",
+          "price": "300",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": true,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "tawa-junction",
+      "name": "Tawa Junction",
+      "items": [
+        {
+          "id": "tawa-roti-plain",
+          "name": "Tawa Roti Plain",
+          "price": "8",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "tawa-butter-roti",
+          "name": "Tawa Butter Roti",
+          "price": "15",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "tawa-roti-sudh-ghee",
+          "name": "Tawa Roti Sudh Ghee",
+          "price": "20",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "plain-paratha",
+          "name": "Plain Paratha",
+          "price": "20",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "plain-butter-paratha",
+          "name": "Plain Butter Paratha",
+          "price": "25",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "plain-paratha-sudh-ghee",
+          "name": "Plain Paratha Sudh Ghee",
+          "price": "30",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "lachha-paratha",
+          "name": "Lachha Paratha",
+          "price": "35",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "lachha-paratha-butter",
+          "name": "Lachha Paratha Butter",
+          "price": "40",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "breakfast",
+      "name": "Breakfast",
+      "items": [
+        {
+          "id": "aloo-paratha",
+          "name": "Aloo Paratha",
+          "price": "40",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "onion-paratha",
+          "name": "Onion Paratha",
+          "price": "40",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "paneer-paratha",
+          "name": "Paneer Paratha",
+          "price": "50",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "veg",
+      "name": "Veg",
+      "items": [
+        {
+          "id": "seasonal-tawa-fry-bhujia",
+          "name": "Seasonal Tawa Fry Bhujia",
+          "price": "40",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "aloo-gobi",
+          "name": "Aloo Gobi",
+          "price": "80",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "aloo-parwal",
+          "name": "Aloo Parwal",
+          "price": "80",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "aloo-shimla",
+          "name": "Aloo Shimla",
+          "price": "80",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "aloo-matar",
+          "name": "Aloo Matar",
+          "price": "80",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "aloo-palak",
+          "name": "Aloo Palak",
+          "price": "80",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "aloo-do-pyaza",
+          "name": "Aloo Do-Pyaza",
+          "price": "80",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "kashmiri-aloo-dum",
+          "name": "Kashmiri Aloo Dum",
+          "price": "80",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "chana-masala",
+          "name": "Chana Masala",
+          "price": "80",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "parwal-masala",
+          "name": "Parwal Masala",
+          "price": "90",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "mix-veg",
+          "name": "Mix Veg",
+          "price": "160",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "mushroom-masala",
+          "name": "Mushroom Masala",
+          "price": "170 / 100",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "mushroom-butter-masala",
+          "name": "Mushroom Butter Masala",
+          "price": "180 / 110",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "mushroom-do-pyaza",
+          "name": "Mushroom Do-Pyaza",
+          "price": "180 / 120",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "mushroom-kadai",
+          "name": "Mushroom Kadai",
+          "price": "200 / 120",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "mushroom-matar-masala",
+          "name": "Mushroom Matar Masala",
+          "price": "180 / 120",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "mix-paneer-and-mushroom",
+          "name": "Mix Paneer & Mushroom",
+          "price": "200 / 120",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "paneer-junction",
+      "name": "Paneer Junction",
+      "items": [
+        {
+          "id": "paneer-bhurji",
+          "name": "Paneer Bhurji",
+          "price": "140",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "paneer-masala",
+          "name": "Paneer Masala",
+          "price": "160 / 90",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "paneer-palak",
+          "name": "Paneer Palak",
+          "price": "180 / 90",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "paneer-butter-masala",
+          "name": "Paneer Butter Masala",
+          "price": "170 / 100",
+          "dietary": "veg",
+          "available": true,
+          "featured": true,
+          "description": ""
+        },
+        {
+          "id": "paneer-matar-masala",
+          "name": "Paneer Matar Masala",
+          "price": "160 / 90",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "paneer-do-pyaza",
+          "name": "Paneer Do-Pyaza",
+          "price": "170 / 100",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "paneer-kadai-spicy",
+          "name": "Paneer Kadai Spicy",
+          "price": "180 / 110",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "paneer-shahi-style",
+          "name": "Paneer Shahi Style",
+          "price": "200 / 120",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "paneer-dil-ruba",
+          "name": "Paneer Dil-Ruba",
+          "price": "200 / 120",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "non-veg",
+      "name": "Non Veg",
+      "items": [
+        {
+          "id": "egg-bhurji",
+          "name": "Egg Bhurji",
+          "price": "80",
+          "dietary": "egg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "egg-curry",
+          "name": "Egg Curry",
+          "price": "80",
+          "dietary": "egg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "egg-tawa-masala-2pcs",
+          "name": "Egg Tawa Masala (2Pcs.)",
+          "price": "90",
+          "dietary": "egg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "fish-curry",
+          "name": "Fish Curry",
+          "price": "100",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "chicken-dehati-2pcs",
+          "name": "Chicken Dehati (2Pcs.)",
+          "price": "100",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "chicken-masala-4pcs",
+          "name": "Chicken Masala (4Pcs.)",
+          "price": "220",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "mutton-curry-2pcs",
+          "name": "Mutton Curry (2Pcs.)",
+          "price": "180",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "chicken-patiala",
+          "name": "Chicken Patiala",
+          "price": "240",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "chicken-kaju-masala",
+          "name": "Chicken Kaju Masala",
+          "price": "260",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "chicken-do-pyaza-4pcs",
+          "name": "Chicken Do-Pyaza (4Pcs.)",
+          "price": "240",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "kadai-chicken-4pcs",
+          "name": "Kadai Chicken (4Pcs.)",
+          "price": "260",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "chicken-butter-masala-4pcs",
+          "name": "Chicken Butter Masala (4Pcs.)",
+          "price": "250",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "chicken-rogan-josh-kashmiri-style-6pcs",
+          "name": "Chicken Rogan Josh (Kashmiri Style 6Pcs.)",
+          "price": "380",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "mutton-tawa-fry-4pcs",
+          "name": "Mutton Tawa Fry (4Pcs.)",
+          "price": "380",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "murgh-musallam",
+          "name": "Murgh Musallam",
+          "price": "600",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "mutton-rogan-josh-6pcs",
+          "name": "Mutton Rogan Josh (6Pcs.)",
+          "price": "580",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "namaste-darbar-special-4pcs",
+          "name": "Namaste Darbar Special (4Pcs.)",
+          "price": "280",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "daal",
+      "name": "Daal",
+      "items": [
+        {
+          "id": "daal-plain",
+          "name": "Daal Plain",
+          "price": "50",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "daal-fry",
+          "name": "Daal Fry",
+          "price": "70",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "daal-tadka",
+          "name": "Daal Tadka",
+          "price": "80",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "daal-butter-fry",
+          "name": "Daal Butter Fry",
+          "price": "90",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "daal-makhani",
+          "name": "Daal Makhani",
+          "price": "140",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "biryani",
+      "name": "Biryani",
+      "items": [
+        {
+          "id": "chicken-dum-biryani-hyderabadi-style",
+          "name": "Chicken Dum Biryani (Hyderabadi Style)",
+          "price": "170",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": true,
+          "description": ""
+        },
+        {
+          "id": "mutton-dum-biryani",
+          "name": "Mutton Dum Biryani",
+          "price": "220",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "rice",
+      "name": "Rice",
+      "items": [
+        {
+          "id": "plain-rice",
+          "name": "Plain Rice",
+          "price": "40",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "zeera-rice",
+          "name": "Zeera Rice",
+          "price": "80",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "veg-fried-rice",
+          "name": "Veg Fried Rice",
+          "price": "110",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "paneer-fried-rice",
+          "name": "Paneer Fried Rice",
+          "price": "120",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "tomato-rice",
+          "name": "Tomato Rice",
+          "price": "120",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "lemon-fried-rice",
+          "name": "Lemon Fried Rice",
+          "price": "120",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "mushroom-fried-rice",
+          "name": "Mushroom Fried Rice",
+          "price": "120",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "egg-fried-rice",
+          "name": "Egg Fried Rice",
+          "price": "110",
+          "dietary": "egg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "chicken-fried-rice",
+          "name": "Chicken Fried Rice",
+          "price": "140",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "mixed-fried-rice",
+          "name": "Mixed Fried Rice",
+          "price": "150",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "schezwan-fried-rice",
+          "name": "Schezwan Fried Rice",
+          "price": "160",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "thali",
+      "name": "Thali",
+      "items": [
+        {
+          "id": "veg-thali",
+          "name": "Veg Thali",
+          "price": "80",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "special-veg-thali",
+          "name": "Special Veg Thali",
+          "price": "200",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "egg-and-rice",
+          "name": "Egg & Rice",
+          "price": "100",
+          "dietary": "egg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "chicken-and-rice",
+          "name": "Chicken & Rice",
+          "price": "140",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "mutton-and-rice",
+          "name": "Mutton & Rice",
+          "price": "220",
+          "dietary": "non-veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "raita",
+      "name": "Raita",
+      "items": [
+        {
+          "id": "veg-raita",
+          "name": "Veg Raita",
+          "price": "40",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "kheera-raita",
+          "name": "Kheera Raita",
+          "price": "40",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "boondi-raita",
+          "name": "Boondi Raita",
+          "price": "50",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "salad",
+      "name": "Salad",
+      "items": [
+        {
+          "id": "green-salad",
+          "name": "Green Salad",
+          "price": "60",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "papad",
+      "name": "Papad",
+      "items": [
+        {
+          "id": "papad-dry",
+          "name": "Papad Dry",
+          "price": "10",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "papad-fry",
+          "name": "Papad Fry",
+          "price": "15",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "masala-papad",
+          "name": "Masala Papad",
+          "price": "40",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "dessert",
+      "name": "Dessert",
+      "items": [
+        {
+          "id": "dahi",
+          "name": "Dahi",
+          "price": "40",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "rasmalai",
+          "name": "Rasmalai",
+          "price": "45",
+          "dietary": "veg",
+          "available": true,
+          "featured": true,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "drink",
+      "name": "Drink",
+      "items": [
+        {
+          "id": "water-bottle",
+          "name": "Water Bottle",
+          "price": "20",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "fresh-lime-soda",
+          "name": "Fresh Lime Soda",
+          "price": "40",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "masala-cold-drink",
+          "name": "Masala Cold Drink",
+          "price": "40",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "cold-drink",
+          "name": "Cold Drink",
+          "price": "",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "hot-coffee",
+          "name": "Hot Coffee",
+          "price": "50",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "mojito",
+          "name": "Mojito",
+          "price": "50",
+          "dietary": "veg",
+          "available": true,
+          "featured": false,
+          "description": ""
+        },
+        {
+          "id": "lassi",
+          "name": "Lassi",
+          "price": "50",
+          "dietary": "veg",
+          "available": true,
+          "featured": true,
+          "description": ""
+        }
+      ]
+    }
+  ]
+}

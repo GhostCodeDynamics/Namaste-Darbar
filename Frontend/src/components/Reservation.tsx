@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Calendar, CheckCircle2, Clock, MessageCircle, Phone, Users } from 'lucide-react';
 import { buildWhatsAppUrl, RESTAURANT_INFO, WHATSAPP_MESSAGES } from '../data/restaurant';
+import { submitBooking } from '../lib/api';
 
 const TIME_SLOTS = [
   '11:00 AM',
@@ -84,6 +85,16 @@ export function Reservation() {
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!validate()) return;
+    // Also save the request in the restaurant dashboard (admin panel).
+    // If the backend is unreachable the WhatsApp flow below still works.
+    void submitBooking({
+      name: form.name.trim(),
+      phone: form.phone.trim(),
+      date: form.date,
+      time: form.time,
+      guests: form.guests,
+      notes: form.specialRequest.trim(),
+    });
     setSubmittedDetails({ ...form });
   };
 
@@ -156,7 +167,8 @@ export function Reservation() {
                     </h3>
                     <p className="text-sm text-[#5C5650] mt-1">
                       Tap below to send your prefilled request to Namaste Darbar on WhatsApp. Your
-                      table is confirmed once our team replies.
+                      request is also saved in the restaurant&apos;s booking dashboard. Your table is
+                      confirmed once our team replies.
                     </p>
                   </div>
                 </div>
