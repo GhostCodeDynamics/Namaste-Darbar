@@ -18,9 +18,9 @@ export function BrandLogo({ size = 'sm', className = '' }: BrandLogoProps) {
     >
       <img
         src={RESTAURANT_INFO.logoUrl}
-        alt="Namaste Darbar official circular emblem logo"
+        alt="Namaste Darbar emblem"
         referrerPolicy="no-referrer"
-        className="w-full h-full object-cover object-center scale-[1.06] select-none"
+        className="w-full h-full object-contain p-[6%] select-none"
       />
     </span>
   );

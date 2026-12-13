@@ -20,16 +20,15 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Brand Column — Pairs Seamlessly with Black & Gold Circular Logo */}
           <div className="lg:col-span-4">
-            <Link href="/" className="inline-flex items-center gap-3.5 group">
-              <BrandLogo size="md" />
-              <div>
-                <span className="block font-serif text-2xl font-semibold text-white group-hover:text-[#F2B84B] transition-colors">
-                  Namaste Darbar
-                </span>
-                <span className="block mt-0.5 text-xs text-white/65">
-                  {RESTAURANT_INFO.tagline}
-                </span>
-              </div>
+            <Link href="/" className="block group max-w-[330px]">
+              <img
+                src="/assets/brand/namaste-darbar-logo.png"
+                alt="Namaste Darbar - A Complete Family Restaurant"
+                className="w-full h-auto transition-opacity group-hover:opacity-90"
+              />
+              <span className="block mt-3 text-xs text-white/65">
+                {RESTAURANT_INFO.tagline}
+              </span>
             </Link>
 
             <p className="mt-4 text-sm text-white/70 leading-relaxed max-w-sm">

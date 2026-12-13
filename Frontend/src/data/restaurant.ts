@@ -30,7 +30,7 @@ export interface GalleryPhoto {
 
 export const RESTAURANT_INFO = {
   brandName: 'NAMASTE DARBAR',
-  logoUrl: '/assets/aistudio/image_6d5a9164.png',
+  logoUrl: '/assets/brand/namaste-darbar-emblem.png',
   tagline: 'Taste the Royal Flavors of India.',
   officialSubtitle: 'A Complete Family Restaurant',
   category: 'A Complete Family Restaurant & Fast Food',
