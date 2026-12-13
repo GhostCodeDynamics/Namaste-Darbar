@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 import { Music, Pause } from 'lucide-react';
 
 /**
- * Background music that starts when the visitor arrived through one of the
- * dynamic QR codes (/q/:slug sets a session flag before redirecting).
+ * Background music that plays ONCE when the visitor arrived through one of
+ * the dynamic QR codes (/q/:slug sets a session flag before redirecting).
  *
  * Browsers block audio autoplay until the user interacts with the page, so
  * when autoplay is refused a small "Play music" control is shown instead.
@@ -16,7 +16,7 @@ let sharedAudio: HTMLAudioElement | null = null;
 function getAudio(): HTMLAudioElement {
   if (!sharedAudio) {
     sharedAudio = new Audio(TRACK_URL);
-    sharedAudio.loop = true;
+    sharedAudio.loop = false;
     sharedAudio.volume = 0.45;
     sharedAudio.preload = 'auto';
   }
@@ -28,17 +28,32 @@ export function QrAudio() {
   const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
-    if (sessionStorage.getItem(FLAG) !== '1') return;
-    setVisible(true);
     const audio = getAudio();
+    const fromQr = sessionStorage.getItem(FLAG) === '1';
+
+    const onEnded = () => {
+      setPlaying(false);
+      setVisible(false);
+      sessionStorage.setItem(FLAG, 'done');
+    };
+    audio.addEventListener('ended', onEnded);
+
     if (!audio.paused) {
+      // Already playing from a previous page in this session
+      setVisible(true);
       setPlaying(true);
-      return;
+    } else if (fromQr) {
+      setVisible(true);
+      audio
+        .play()
+        .then(() => {
+          setPlaying(true);
+          sessionStorage.setItem(FLAG, 'done'); // never restart automatically
+        })
+        .catch(() => setPlaying(false)); // autoplay blocked -> user taps the control
     }
-    audio
-      .play()
-      .then(() => setPlaying(true))
-      .catch(() => setPlaying(false)); // autoplay blocked -> user taps the control
+
+    return () => audio.removeEventListener('ended', onEnded);
   }, []);
 
   function toggle() {
@@ -46,7 +61,10 @@ export function QrAudio() {
     if (audio.paused) {
       audio
         .play()
-        .then(() => setPlaying(true))
+        .then(() => {
+          setPlaying(true);
+          sessionStorage.setItem(FLAG, 'done');
+        })
         .catch(() => setPlaying(false));
     } else {
       audio.pause();
