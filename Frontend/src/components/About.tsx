@@ -55,13 +55,13 @@ export function About() {
   };
 
   return (
-    <section id="about" className="bg-white py-20 md:py-28">
+    <section id="about" className="bg-white py-16 md:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-stretch">
           {/* Left Photo Column — Clean Rounded-3xl Visual First */}
           <div className="lg:col-span-6 flex flex-col">
             <figure className="flex-1 flex flex-col">
-              <div className="relative flex-1 min-h-[340px] lg:min-h-[480px] rounded-3xl overflow-hidden bg-[#F4F2EE]">
+              <div className="relative flex-1 aspect-[4/3] sm:aspect-auto sm:min-h-[380px] lg:min-h-[480px] rounded-3xl overflow-hidden bg-[#F4F2EE]">
                 <ImageWithFallback
                   key={activeSlide.src}
                   src={activeSlide.src}

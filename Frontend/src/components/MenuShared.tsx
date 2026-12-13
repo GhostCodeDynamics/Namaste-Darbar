@@ -14,7 +14,7 @@ const DIET_STYLES: Record<Dietary, { border: string; dot: string; text: string; 
 export function DietaryMark({ dietary, withLabel = true }: { dietary: Dietary; withLabel?: boolean }) {
   const style = DIET_STYLES[dietary] || DIET_STYLES.veg;
   return (
-    <span className={`inline-flex items-center gap-1.5 text-[11px] font-medium ${style.text}`}>
+    <span className={`relative inline-flex items-center gap-1.5 text-[11px] font-medium ${style.text}`}>
       <span
         aria-hidden="true"
         className={`inline-flex items-center justify-center w-3 h-3 rounded-[2px] border ${style.border} shrink-0`}

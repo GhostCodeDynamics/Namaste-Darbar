@@ -9,9 +9,9 @@ export function VisitUs() {
   const directionsHref = place?.googleMapsURI || RESTAURANT_INFO.googleDirectionsFallbackUrl;
 
   return (
-    <section id="visit" aria-labelledby="visit-heading" className="bg-white py-20 md:py-28">
+    <section id="visit" aria-labelledby="visit-heading" className="bg-white py-16 md:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-12">
+        <div className="max-w-2xl mb-10 md:mb-12">
           <p className="text-sm font-medium text-[#C83226] mb-3">Visit Our Restaurant</p>
           <h2
             id="visit-heading"
@@ -23,7 +23,7 @@ export function VisitUs() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Clean Location Details Card */}
-          <div className="lg:col-span-5 bg-[#FAFAF8] rounded-3xl p-7 sm:p-9 flex flex-col justify-between">
+          <div className="lg:col-span-5 bg-[#FAFAF8] rounded-3xl p-5 sm:p-9 flex flex-col justify-between">
             <div className="space-y-6">
               <div>
                 <div className="flex items-center gap-2 text-xs font-semibold text-[#C83226] mb-2">
@@ -78,7 +78,7 @@ export function VisitUs() {
               <div className="grid grid-cols-2 gap-3">
                 <a
                   href={RESTAURANT_INFO.phoneHref}
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 text-sm font-semibold text-[#161412] bg-white border border-black/[0.1] hover:bg-[#F4F2EE] transition-colors rounded-xl whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 sm:px-4 py-2.5 text-sm font-semibold text-[#161412] bg-white border border-black/[0.1] hover:bg-[#F4F2EE] transition-colors rounded-xl whitespace-nowrap"
                 >
                   <Phone className="w-4 h-4 text-[#C83226]" aria-hidden="true" />
                   <span>Call Now</span>
@@ -88,7 +88,7 @@ export function VisitUs() {
                   href={buildWhatsAppUrl(WHATSAPP_MESSAGES.general)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 text-sm font-semibold text-[#161412] bg-white border border-black/[0.1] hover:bg-[#F4F2EE] transition-colors rounded-xl whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 sm:px-4 py-2.5 text-sm font-semibold text-[#161412] bg-white border border-black/[0.1] hover:bg-[#F4F2EE] transition-colors rounded-xl whitespace-nowrap"
                 >
                   <MessageCircle className="w-4 h-4 text-[#C83226]" aria-hidden="true" />
                   <span>WhatsApp</span>

@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Download, Flame, MessageCircle, Search, UtensilsCrossed, X } from 'lucide-react';
+import { Download, Flame, Search, UtensilsCrossed, X } from 'lucide-react';
 import { Navbar } from '../components/Navbar';
 import { QrAudio } from '../components/QrAudio';
 import { Footer } from '../components/Footer';
 import { BackToTop } from '../components/BackToTop';
 import { DietaryMark, PriceTag } from '../components/MenuShared';
+import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { countItems, fetchMenu, type Menu, type MenuItem } from '../data/menu';
 import { buildWhatsAppUrl, WHATSAPP_MESSAGES } from '../data/restaurant';
 
@@ -79,15 +80,25 @@ export function MenuPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFAF8] text-[#161412]">
+    <div className="min-h-screen flex flex-col bg-[#FAFAF8] text-[#161412] overflow-x-clip">
       <Navbar />
 
-      <main className="flex-1 pt-16 md:pt-[74px]">
+      <main className="flex-1 min-w-0 pt-16 md:pt-[74px]">
         {/* Compact editorial hero */}
         <section className="bg-[#161412] text-white relative overflow-hidden">
+          <img
+            src="/assets/menu-hero-bg.jpg"
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover object-center opacity-45"
+          />
           <div
             aria-hidden="true"
-            className="absolute -top-28 right-0 w-72 h-72 rounded-full bg-[#C83226]/25 blur-3xl"
+            className="absolute inset-0 bg-gradient-to-r from-[#161412]/90 via-[#161412]/65 to-[#161412]/80"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute -top-28 right-0 w-72 h-72 rounded-full bg-[#C83226]/20 blur-3xl"
           />
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 md:py-12">
             <div className="flex flex-wrap items-end justify-between gap-4">
@@ -98,7 +109,7 @@ export function MenuPage() {
                 <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold mt-1.5 leading-none">
                   Our Menu
                 </h1>
-                <p className="mt-2.5 text-xs sm:text-sm text-white/55 tabular-nums">
+                <p className="mt-2.5 text-xs sm:text-sm text-white/75 tabular-nums">
                   {menu ? `${countItems(menu)} dishes` : 'Loading…'} · 25 sections · prices exactly
                   as printed
                 </p>
@@ -109,7 +120,7 @@ export function MenuPage() {
                   href="/menu/Namaste-Darbar-Menu.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 text-xs font-semibold bg-white/10 hover:bg-white/20 rounded-xl transition-colors"
+                  className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 text-xs font-semibold bg-white/15 hover:bg-white/25 backdrop-blur-xs border border-white/15 rounded-xl transition-colors"
                 >
                   <Download className="w-3.5 h-3.5" aria-hidden="true" />
                   Menu PDF
@@ -118,9 +129,9 @@ export function MenuPage() {
                   href={buildWhatsAppUrl(WHATSAPP_MESSAGES.menuEnquiry)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 text-xs font-semibold bg-[#C83226] hover:bg-[#A8241A] rounded-xl transition-colors"
+                  className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 text-xs font-semibold bg-[#25D366] hover:bg-[#1EBE5D] text-[#161412] rounded-xl transition-colors"
                 >
-                  <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                  <WhatsAppIcon className="w-4 h-4" />
                   Ask us
                 </a>
               </div>
@@ -130,9 +141,9 @@ export function MenuPage() {
 
         {/* Compact sticky toolbar */}
         <div className="sticky top-16 md:top-[74px] z-30 bg-[#FAFAF8]/95 backdrop-blur-md border-b border-black/[0.07]">
-          <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-2.5 pb-2">
-            <div className="flex items-center gap-2">
-              <div className="relative flex-1 min-w-0">
+          <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-2.5 pb-2 min-w-0">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+              <div className="relative w-full sm:flex-1 min-w-0">
                 <Search
                   className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#5C5650]"
                   aria-hidden="true"
@@ -160,7 +171,7 @@ export function MenuPage() {
               <div
                 role="group"
                 aria-label="Dietary filter"
-                className="inline-flex items-center bg-[#EAE6DF]/80 p-0.5 rounded-xl shrink-0"
+                className="grid grid-cols-3 sm:inline-flex items-center bg-[#EAE6DF]/80 p-0.5 rounded-xl shrink-0 w-full sm:w-auto"
               >
                 {DIET_FILTERS.map((filter) => (
                   <button
@@ -168,7 +179,7 @@ export function MenuPage() {
                     type="button"
                     onClick={() => setDiet(filter.id)}
                     aria-pressed={diet === filter.id}
-                    className={`min-h-[34px] px-2 sm:px-3 text-[10px] sm:text-[11px] font-bold uppercase tracking-wide rounded-[10px] transition-colors cursor-pointer ${
+                    className={`min-h-[34px] px-2.5 sm:px-3 text-[11px] font-bold uppercase tracking-wide rounded-[10px] transition-colors cursor-pointer ${
                       diet === filter.id
                         ? filter.id === 'veg'
                           ? 'bg-[#157347] text-white'
@@ -186,7 +197,7 @@ export function MenuPage() {
 
             {/* Category chips = filter (not just scroll target) */}
             {menu && (
-              <div className="flex gap-1.5 overflow-x-auto no-scrollbar pt-2 pb-1">
+              <div className="flex gap-1.5 overflow-x-auto no-scrollbar pt-2 pb-1 max-w-full">
                 <button
                   type="button"
                   onClick={() => setActiveCategory('all')}
@@ -217,7 +228,7 @@ export function MenuPage() {
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10 min-w-0 w-full">
           {!menu ? (
             <div className="flex items-center justify-center gap-2.5 py-24 text-sm text-[#5C5650]">
               <span className="w-4 h-4 rounded-full border-2 border-[#C83226] border-t-transparent animate-spin" />
@@ -227,13 +238,16 @@ export function MenuPage() {
             <>
               {/* Chef's picks - only on the unfiltered view */}
               {!isFiltering && chefPicks.length > 0 && (
-                <section aria-label="Chef's picks" className="mb-8 md:mb-10">
+                <section
+                  aria-label="Chef's picks"
+                  className="relative mb-8 md:mb-10 min-w-0 max-w-full overflow-x-hidden"
+                >
                   <div className="flex items-center gap-2 mb-3">
                     <Flame className="w-4 h-4 text-[#C83226]" aria-hidden="true" />
                     <h2 className="font-serif text-lg sm:text-xl font-semibold">Chef&apos;s Picks</h2>
                     <span className="text-[11px] text-[#5C5650]">most-loved dishes</span>
                   </div>
-                  <div className="flex gap-3 overflow-x-auto no-scrollbar pb-1">
+                  <div className="flex gap-3 overflow-x-auto no-scrollbar pb-1 w-full max-w-full">
                     {chefPicks.map((item) => (
                       <div
                         key={item.id}
@@ -291,13 +305,13 @@ export function MenuPage() {
                   </button>
                 </div>
               ) : (
-                <div className="grid lg:grid-cols-2 gap-x-12 xl:gap-x-16">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 xl:gap-x-16">
                   {sections.map((section) => (
                     <section
                       key={section.id}
                       id={`cat-${section.id}`}
                       aria-labelledby={`cat-heading-${section.id}`}
-                      className="pt-6 md:pt-8 break-inside-avoid"
+                      className="pt-6 md:pt-8 break-inside-avoid min-w-0"
                     >
                       <div className="flex items-baseline justify-between gap-3 pb-2 border-b-2 border-[#161412]/[0.08] mb-1">
                         <h2

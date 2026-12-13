@@ -106,7 +106,7 @@ export function Reservation() {
     <section
       id="reservation"
       aria-labelledby="reservation-heading"
-      className="bg-[#F4F2EE] py-20 md:py-28"
+      className="bg-[#F4F2EE] py-16 md:py-28"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
@@ -156,7 +156,7 @@ export function Reservation() {
           </div>
 
           {/* Right Crisp White Form Card */}
-          <div className="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-9 shadow-[0_8px_30px_rgba(22,20,18,0.06)]">
+          <div className="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-9 shadow-[0_8px_30px_rgba(22,20,18,0.06)] min-w-0">
             {submittedDetails ? (
               <div className="space-y-6">
                 <div className="flex items-start gap-3 pb-5 border-b border-black/[0.07]">
@@ -312,7 +312,7 @@ export function Reservation() {
                         setForm((prev) => ({ ...prev, date: e.target.value }));
                         if (errors.date) setErrors((prev) => ({ ...prev, date: undefined }));
                       }}
-                      className="w-full min-h-[46px] px-3.5 py-2.5 text-sm bg-[#FAFAF8] border border-black/[0.1] focus:border-[#C83226] focus:bg-white rounded-xl text-[#161412] tabular-nums transition-colors"
+                      className="w-full min-w-0 max-w-full appearance-none min-h-[46px] px-3.5 py-2.5 text-sm bg-[#FAFAF8] border border-black/[0.1] focus:border-[#C83226] focus:bg-white rounded-xl text-[#161412] tabular-nums transition-colors"
                     />
                     {errors.date && (
                       <p role="alert" className="mt-1 text-xs text-[#C83226] font-medium">
@@ -321,7 +321,7 @@ export function Reservation() {
                     )}
                   </div>
 
-                  <div>
+                  <div className="min-w-0">
                     <label
                       htmlFor="res-time"
                       className="flex items-center gap-1.5 text-xs font-semibold text-[#161412] mb-1.5"
@@ -334,7 +334,7 @@ export function Reservation() {
                       name="time"
                       value={form.time}
                       onChange={(e) => setForm((prev) => ({ ...prev, time: e.target.value }))}
-                      className="w-full min-h-[46px] px-3.5 py-2.5 text-sm bg-[#FAFAF8] border border-black/[0.1] focus:border-[#C83226] focus:bg-white rounded-xl text-[#161412] tabular-nums transition-colors"
+                      className="w-full min-w-0 max-w-full min-h-[46px] px-3.5 py-2.5 text-sm bg-[#FAFAF8] border border-black/[0.1] focus:border-[#C83226] focus:bg-white rounded-xl text-[#161412] tabular-nums transition-colors"
                     >
                       {TIME_SLOTS.map((slot) => (
                         <option key={slot} value={slot}>
@@ -344,7 +344,7 @@ export function Reservation() {
                     </select>
                   </div>
 
-                  <div>
+                  <div className="min-w-0">
                     <label
                       htmlFor="res-guests"
                       className="flex items-center gap-1.5 text-xs font-semibold text-[#161412] mb-1.5"
@@ -357,7 +357,7 @@ export function Reservation() {
                       name="guests"
                       value={form.guests}
                       onChange={(e) => setForm((prev) => ({ ...prev, guests: e.target.value }))}
-                      className="w-full min-h-[46px] px-3.5 py-2.5 text-sm bg-[#FAFAF8] border border-black/[0.1] focus:border-[#C83226] focus:bg-white rounded-xl text-[#161412] transition-colors"
+                      className="w-full min-w-0 max-w-full min-h-[46px] px-3.5 py-2.5 text-sm bg-[#FAFAF8] border border-black/[0.1] focus:border-[#C83226] focus:bg-white rounded-xl text-[#161412] transition-colors"
                     >
                       {GUEST_OPTIONS.map((opt) => (
                         <option key={opt} value={opt}>

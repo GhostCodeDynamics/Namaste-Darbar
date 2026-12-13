@@ -6,7 +6,7 @@ export function Reviews() {
     <section
       id="reviews"
       aria-labelledby="reviews-heading"
-      className="bg-[#FAFAF8] py-20 md:py-28"
+      className="bg-[#FAFAF8] py-16 md:py-28"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
@@ -50,7 +50,7 @@ export function Reviews() {
           {VERIFIED_REVIEWS.map((review) => (
             <article
               key={review.id}
-              className="bg-white rounded-2xl p-7 sm:p-8 flex flex-col justify-between shadow-[0_2px_12px_rgba(22,20,18,0.04)]"
+              className="bg-white rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-[0_2px_12px_rgba(22,20,18,0.04)]"
             >
               <div>
                 <p className="text-xs font-semibold text-[#C83226] mb-4">{review.highlight}</p>

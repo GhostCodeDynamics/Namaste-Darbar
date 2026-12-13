@@ -28,7 +28,7 @@ export function WhyChooseUs() {
     <section
       id="why-choose-us"
       aria-labelledby="why-choose-heading"
-      className="bg-[#F4F2EE] py-20 md:py-28"
+      className="bg-[#F4F2EE] py-16 md:py-28"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
@@ -49,7 +49,7 @@ export function WhyChooseUs() {
           {WHY_CHOOSE_ITEMS.map((item) => (
             <div
               key={item.number}
-              className="rounded-2xl bg-white p-7 shadow-[0_2px_12px_rgba(22,20,18,0.04)] hover:shadow-[0_10px_28px_rgba(22,20,18,0.07)] transition-shadow duration-200"
+              className="rounded-2xl bg-white p-5 sm:p-7 shadow-[0_2px_12px_rgba(22,20,18,0.04)] hover:shadow-[0_10px_28px_rgba(22,20,18,0.07)] transition-shadow duration-200"
             >
               <div className="flex items-center justify-between mb-5">
                 <div className="w-11 h-11 rounded-xl bg-[#FDF2F0] flex items-center justify-center">

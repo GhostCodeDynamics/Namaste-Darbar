@@ -108,7 +108,7 @@ export function Navbar() {
       {mobileMenuOpen && (
         <div
           id="mobile-nav-drawer"
-          className="lg:hidden bg-white border-t border-black/[0.06] px-5 pt-3 pb-6 shadow-xl"
+          className="lg:hidden bg-white border-t border-black/[0.06] px-5 pt-3 pb-6 shadow-xl max-h-[calc(100dvh-4rem)] overflow-y-auto"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col divide-y divide-black/[0.06]">
             {NAV_LINKS.map((link) => (

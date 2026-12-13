@@ -15,11 +15,11 @@ const QUICK_LINKS = [
 export function Footer() {
   return (
     <footer className="bg-[#161412] text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 sm:pb-14 md:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Brand Column — Pairs Seamlessly with Black & Gold Circular Logo */}
           <div className="lg:col-span-4">
-            <Link href="/" className="block group max-w-[330px]">
+            <Link href="/" className="block group max-w-[260px] sm:max-w-[330px]">
               <img
                 src="/assets/brand/namaste-darbar-logo.png"
                 alt="Namaste Darbar - A Complete Family Restaurant"

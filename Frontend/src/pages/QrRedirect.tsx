@@ -51,7 +51,7 @@ export function QrRedirect({ slug }: { slug: string }) {
   const fallback = FALLBACK_TARGETS[slug];
 
   return (
-    <div className="min-h-screen bg-[#161412] text-white flex flex-col items-center justify-center px-6 text-center">
+    <div className="min-h-[100dvh] bg-[#161412] text-white flex flex-col items-center justify-center px-4 sm:px-6 py-10 text-center overflow-x-clip">
       <div className="w-16 h-16 rounded-2xl bg-white/[0.06] ring-1 ring-white/10 flex items-center justify-center mb-6">
         <QrCode className="w-7 h-7 text-[#D99B26]" aria-hidden="true" />
       </div>

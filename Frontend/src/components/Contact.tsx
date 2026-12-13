@@ -3,7 +3,7 @@ import { buildWhatsAppUrl, RESTAURANT_INFO, WHATSAPP_MESSAGES } from '../data/re
 
 export function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="bg-white py-20 md:py-24">
+    <section id="contact" aria-labelledby="contact-heading" className="bg-white py-16 md:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-sm font-medium text-[#C83226] mb-3">Contact Us</p>

@@ -93,7 +93,7 @@ export function RestaurantMap() {
 
   if (!hasApiKey) {
     return (
-      <div className="h-[420px] lg:h-full min-h-[420px] w-full bg-[#F4F2EE] text-[#161412] rounded-3xl flex flex-col items-center justify-center p-8 text-center">
+      <div className="h-[300px] sm:h-[380px] lg:h-full lg:min-h-[420px] w-full bg-[#F4F2EE] text-[#161412] rounded-3xl flex flex-col items-center justify-center p-6 sm:p-8 text-center">
         <MapPin className="w-8 h-8 text-[#C83226] mb-3" aria-hidden="true" />
         <h3 className="font-serif text-2xl font-semibold">Namaste Darbar, Tarapur</h3>
         <p className="text-sm text-[#5C5650] mt-2 max-w-sm">{RESTAURANT_INFO.address}</p>
@@ -111,7 +111,7 @@ export function RestaurantMap() {
   }
 
   return (
-    <div className="relative h-[420px] lg:h-full min-h-[420px] w-full rounded-3xl overflow-hidden bg-[#F4F2EE] shadow-[0_4px_20px_rgba(22,20,18,0.06)]">
+    <div className="relative h-[300px] sm:h-[380px] lg:h-full lg:min-h-[420px] w-full rounded-3xl overflow-hidden bg-[#F4F2EE] shadow-[0_4px_20px_rgba(22,20,18,0.06)]">
       <GoogleMap
         mapId="DEMO_MAP_ID"
         internalUsageAttributionIds={['gmp_mcp_codeassist_v1_aistudio']}

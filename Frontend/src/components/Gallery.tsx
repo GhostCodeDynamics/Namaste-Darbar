@@ -109,7 +109,7 @@ export function Gallery() {
   const googleListingUrl = place?.googleMapsURI || RESTAURANT_INFO.googleMapsFallbackUrl;
 
   return (
-    <section id="gallery" aria-labelledby="gallery-heading" className="bg-white py-20 md:py-28">
+    <section id="gallery" aria-labelledby="gallery-heading" className="bg-white py-16 md:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl">
@@ -200,7 +200,7 @@ export function Gallery() {
                     fallbackTitle={photo.title}
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />
-                  <div className="absolute top-3.5 right-3.5 w-9 h-9 rounded-xl flex items-center justify-center bg-black/55 backdrop-blur-xs text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                  <div className="absolute top-3.5 right-3.5 w-9 h-9 rounded-xl flex items-center justify-center bg-black/55 backdrop-blur-xs text-white opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-200">
                     <Expand className="w-4 h-4" aria-hidden="true" />
                   </div>
                   {!photo.isLiveGooglePhoto && (
@@ -278,39 +278,39 @@ export function Gallery() {
           role="dialog"
           aria-modal="true"
           aria-label={`Image lightbox: ${activePhoto.title}`}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#161412]/90 backdrop-blur-xs p-4 sm:p-8"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#161412]/90 backdrop-blur-xs p-2.5 sm:p-8"
           onClick={() => setActiveIndex(null)}
         >
           <div
-            className="relative max-w-5xl w-full bg-[#161412] rounded-3xl overflow-hidden shadow-2xl border border-white/10"
+            className="relative max-w-5xl w-full max-h-[92dvh] flex flex-col bg-[#161412] rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-white/10"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/10 text-white">
-              <div className="flex items-center gap-3 text-xs sm:text-sm">
-                <span className="text-[#F2B84B] font-semibold tabular-nums">
+            <div className="flex items-center justify-between px-4 sm:px-5 py-3 border-b border-white/10 text-white shrink-0">
+              <div className="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm min-w-0">
+                <span className="text-[#F2B84B] font-semibold tabular-nums shrink-0">
                   {activeIndex + 1} / {displayPhotos.length}
                 </span>
-                <span aria-hidden="true" className="text-white/30">
+                <span aria-hidden="true" className="text-white/30 shrink-0">
                   ·
                 </span>
-                <span className="text-white/80">{activePhoto.category}</span>
+                <span className="text-white/80 truncate">{activePhoto.category}</span>
               </div>
               <button
                 type="button"
                 onClick={() => setActiveIndex(null)}
                 aria-label="Close lightbox"
-                className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="relative bg-black flex items-center justify-center">
+            <div className="relative bg-black flex items-center justify-center min-h-0 flex-1 overflow-hidden">
               <ImageWithFallback
                 src={activePhoto.lightboxSrc}
                 alt={activePhoto.alt}
                 fallbackTitle={activePhoto.title}
-                className="max-h-[68vh] w-full object-contain"
+                className="max-h-[58dvh] sm:max-h-[68vh] w-full object-contain"
               />
 
               {displayPhotos.length > 1 && (
@@ -319,7 +319,7 @@ export function Gallery() {
                     type="button"
                     onClick={showPrevious}
                     aria-label="Previous photograph"
-                    className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-xl flex items-center justify-center bg-black/70 hover:bg-[#C83226] text-white transition-colors cursor-pointer"
+                    className="absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center bg-black/70 hover:bg-[#C83226] text-white transition-colors cursor-pointer"
                   >
                     <ChevronLeft className="w-5 h-5" />
                   </button>
@@ -328,7 +328,7 @@ export function Gallery() {
                     type="button"
                     onClick={showNext}
                     aria-label="Next photograph"
-                    className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-xl flex items-center justify-center bg-black/70 hover:bg-[#C83226] text-white transition-colors cursor-pointer"
+                    className="absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center bg-black/70 hover:bg-[#C83226] text-white transition-colors cursor-pointer"
                   >
                     <ChevronRight className="w-5 h-5" />
                   </button>
@@ -336,7 +336,7 @@ export function Gallery() {
               )}
             </div>
 
-            <div className="px-6 py-4 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="px-4 sm:px-6 py-3 sm:py-4 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2 shrink-0">
               <div>
                 <h3 className="font-serif text-xl font-semibold text-white">
                   {activePhoto.title}

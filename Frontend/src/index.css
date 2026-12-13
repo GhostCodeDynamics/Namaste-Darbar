@@ -20,6 +20,11 @@
     scroll-behavior: smooth;
     color: var(--color-ink);
     background-color: var(--color-canvas);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   h1, h2, h3 {
@@ -35,6 +40,17 @@
   textarea:focus-visible {
     outline: 2px solid #C83226;
     outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }
 
