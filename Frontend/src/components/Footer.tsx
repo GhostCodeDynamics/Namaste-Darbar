@@ -116,9 +116,14 @@ export function Footer() {
           <p>© 2026 NAMASTE DARBAR. All Rights Reserved.</p>
           <p>
             Designed &amp; Developed by{' '}
-            <span className="font-semibold text-[#F2B84B] tracking-wide">
+            <a
+              href="https://ghostcodedynamics.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#F2B84B] tracking-wide hover:underline underline-offset-4"
+            >
               GhostCode Dynamics
-            </span>
+            </a>
           </p>
         </div>
       </div>
