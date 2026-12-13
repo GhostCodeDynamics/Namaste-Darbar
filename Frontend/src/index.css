@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #FAFAF8;
+  --color-surface: #FFFFFF;
+  --color-stone-soft: #F4F2EE;
+  --color-ink: #161412;
+  --color-ink-muted: #5C5650;
+  --color-spice: #C83226;
+  --color-spice-dark: #A8241A;
+  --color-saffron: #D99B26;
+
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+    font-variation-settings: "SOFT" 45, "WONK" 0;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #C83226;
+    outline-offset: 2px;
+  }
+}
+
+/* Smooth GPU-composited dual-row marquee for Real Food & Dining Photos */
+@keyframes darbar-marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes darbar-marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.darbar-marquee-track-left {
+  display: flex;
+  width: max-content;
+  animation: darbar-marquee-left 36s linear infinite;
+  will-change: transform;
+}
+
+.darbar-marquee-track-right {
+  display: flex;
+  width: max-content;
+  animation: darbar-marquee-right 38s linear infinite;
+  will-change: transform;
+}
+
+.darbar-marquee-paused .darbar-marquee-track-left,
+.darbar-marquee-paused .darbar-marquee-track-right,
+.darbar-marquee-row:hover .darbar-marquee-track-left,
+.darbar-marquee-row:hover .darbar-marquee-track-right,
+.darbar-marquee-row:focus-within .darbar-marquee-track-left,
+.darbar-marquee-row:focus-within .darbar-marquee-track-right {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .darbar-marquee-track-left,
+  .darbar-marquee-track-right {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

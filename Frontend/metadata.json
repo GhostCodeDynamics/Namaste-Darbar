@@ -1,0 +1,6 @@
+{
+  "name": "Namaste Darbar",
+  "description": "Official restaurant website for Namaste Darbar in Tarapur, Munger, Bihar — offering royal Indian flavors, biryani, fast food, and family dining.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

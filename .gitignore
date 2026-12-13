@@ -1,0 +1,15 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Runtime database (created by the backend on first run - contains secrets)
+Backend-server/data/db.json
+Backend-server/data/db.backup-*.json
+
+# Generated PDF previews / temp files
+Menu-PDF/out/

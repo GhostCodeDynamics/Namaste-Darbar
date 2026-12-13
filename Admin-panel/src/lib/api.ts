@@ -1,0 +1,117 @@
+import type {
+  Booking,
+  BookingStatus,
+  Menu,
+  Overview,
+  QrLink,
+  Settings,
+} from './types';
+
+const API_URL = (
+  (import.meta.env.VITE_API_URL as string | undefined) || 'http://localhost:4000'
+).replace(/\/+$/, '');
+
+const TOKEN_KEY = 'nd_admin_token';
+
+let token = localStorage.getItem(TOKEN_KEY) || '';
+
+export function getToken() {
+  return token;
+}
+
+export function setToken(next: string) {
+  token = next;
+  if (next) localStorage.setItem(TOKEN_KEY, next);
+  else localStorage.removeItem(TOKEN_KEY);
+}
+
+export function apiUrl(path: string) {
+  return `${API_URL}${path}`;
+}
+
+async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
+  let response: Response;
+  try {
+    response = await fetch(apiUrl(path), {
+      ...options,
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...(options.headers || {}),
+      },
+    });
+  } catch {
+    throw new Error(
+      `Backend se connect nahi ho pa raha (${API_URL}). Check karein ki server chal raha hai.`,
+    );
+  }
+
+  if (response.status === 401) {
+    setToken('');
+    window.dispatchEvent(new Event('nd:unauthorized'));
+  }
+
+  if (!response.ok) {
+    const body = (await response.json().catch(() => ({}))) as { error?: string };
+    throw new Error(body.error || `Request failed (${response.status})`);
+  }
+
+  if (response.status === 204) return undefined as T;
+  return (await response.json()) as T;
+}
+
+export const api = {
+  login: (password: string) =>
+    request<{ token: string }>('/api/admin/login', {
+      method: 'POST',
+      body: JSON.stringify({ password }),
+    }),
+
+  overview: () => request<Overview>('/api/admin/overview'),
+
+  getMenu: () => request<Menu>('/api/admin/menu'),
+  saveMenu: (menu: Menu) =>
+    request<{ ok: boolean; menu: Menu }>('/api/admin/menu', {
+      method: 'PUT',
+      body: JSON.stringify(menu),
+    }),
+
+  getLinks: () => request<{ links: QrLink[] }>('/api/admin/links'),
+  createLink: (payload: { slug: string; label: string; target: string }) =>
+    request<{ ok: boolean; link: QrLink }>('/api/admin/links', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  updateLink: (slug: string, payload: { label?: string; target?: string }) =>
+    request<{ ok: boolean; link: QrLink }>(`/api/admin/links/${slug}`, {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    }),
+  deleteLink: (slug: string) =>
+    request<{ ok: boolean }>(`/api/admin/links/${slug}`, { method: 'DELETE' }),
+
+  getBookings: (status?: BookingStatus | 'all') =>
+    request<{ bookings: Booking[] }>(
+      `/api/admin/bookings${status && status !== 'all' ? `?status=${status}` : ''}`,
+    ),
+  updateBooking: (id: string, status: BookingStatus) =>
+    request<{ ok: boolean; booking: Booking }>(`/api/admin/bookings/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status }),
+    }),
+  deleteBooking: (id: string) =>
+    request<{ ok: boolean }>(`/api/admin/bookings/${id}`, { method: 'DELETE' }),
+
+  getSettings: () => request<Settings>('/api/admin/settings'),
+  saveSettings: (settings: Partial<Settings>) =>
+    request<{ ok: boolean; settings: Settings }>('/api/admin/settings', {
+      method: 'PUT',
+      body: JSON.stringify(settings),
+    }),
+
+  changePassword: (currentPassword: string, newPassword: string) =>
+    request<{ ok: boolean }>('/api/admin/change-password', {
+      method: 'POST',
+      body: JSON.stringify({ currentPassword, newPassword }),
+    }),
+};
