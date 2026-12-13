@@ -24,14 +24,20 @@ export function QrRedirect({ slug }: { slug: string }) {
       .then((response) => (response.ok ? response.json() : Promise.reject(new Error('no link'))))
       .then((data: { target?: string }) => {
         if (cancelled) return;
-        if (data.target) window.location.replace(data.target);
-        else setFailed(true);
+        if (data.target) {
+          // Lets the destination page know the visit came from a QR code,
+          // so it can start the background music.
+          sessionStorage.setItem('nd_qr_scan', '1');
+          window.location.replace(data.target);
+        } else setFailed(true);
       })
       .catch(() => {
         if (cancelled) return;
         const fallback = FALLBACK_TARGETS[slug];
-        if (fallback) window.location.replace(fallback);
-        else setFailed(true);
+        if (fallback) {
+          sessionStorage.setItem('nd_qr_scan', '1');
+          window.location.replace(fallback);
+        } else setFailed(true);
       })
       .finally(() => window.clearTimeout(timer));
 

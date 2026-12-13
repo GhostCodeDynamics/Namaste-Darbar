@@ -6,6 +6,7 @@ import { Footer } from '../components/Footer';
 import { Gallery } from '../components/Gallery';
 import { Hero } from '../components/Hero';
 import { Navbar } from '../components/Navbar';
+import { QrAudio } from '../components/QrAudio';
 import { Reservation } from '../components/Reservation';
 import { Reviews } from '../components/Reviews';
 import { VisitUs } from '../components/VisitUs';
@@ -37,6 +38,7 @@ export function Home() {
 
       <Footer />
       <BackToTop />
+      <QrAudio />
     </div>
   );
 }

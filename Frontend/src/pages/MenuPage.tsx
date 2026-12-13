@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Download, Flame, MessageCircle, Search, UtensilsCrossed, X } from 'lucide-react';
 import { Navbar } from '../components/Navbar';
+import { QrAudio } from '../components/QrAudio';
 import { Footer } from '../components/Footer';
 import { BackToTop } from '../components/BackToTop';
 import { DietaryMark, PriceTag } from '../components/MenuShared';
@@ -366,6 +367,7 @@ export function MenuPage() {
 
       <Footer />
       <BackToTop />
+      <QrAudio />
     </div>
   );
 }
