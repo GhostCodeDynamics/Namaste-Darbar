@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, MapPin, Star } from 'lucide-react';
 import { HERO_IMAGE, RESTAURANT_INFO } from '../data/restaurant';
+import { Link } from '../lib/router';
 import { ImageWithFallback } from './ImageWithFallback';
 
 const REAL_HANDI_BIRYANI = '/assets/aistudio/image_19f25069.png';
@@ -56,21 +57,21 @@ export function Hero() {
               transition={{ duration: 0.55, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
               className="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5"
             >
-              <a
-                href="#menu"
+              <Link
+                href="/menu"
                 className="inline-flex items-center justify-center gap-2 min-h-[48px] sm:min-h-[50px] px-6 sm:px-7 py-3 text-sm sm:text-base font-semibold text-white bg-[#C83226] hover:bg-[#A8241A] transition-colors rounded-xl whitespace-nowrap shrink-0 shadow-[0_8px_24px_rgba(200,50,38,0.22)]"
               >
                 <span>Explore Our Menu</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
+              </Link>
 
-              <a
-                href="#visit"
+              <Link
+                href="/contact"
                 className="inline-flex items-center justify-center gap-2 min-h-[48px] sm:min-h-[50px] px-6 py-3 text-sm sm:text-base font-semibold text-[#161412] bg-white hover:bg-[#F4F2EE] border border-black/[0.1] transition-colors rounded-xl whitespace-nowrap shrink-0"
               >
                 <MapPin className="w-4 h-4 text-[#C83226]" aria-hidden="true" />
                 <span>Visit Restaurant</span>
-              </a>
+              </Link>
             </motion.div>
           </div>
 

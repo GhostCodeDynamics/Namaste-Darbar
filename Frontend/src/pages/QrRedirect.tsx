@@ -9,7 +9,7 @@ import { navigate } from '../lib/router';
 const FALLBACK_TARGETS: Record<string, string> = {
   menu: '/menu',
   review: RESTAURANT_INFO.googleReviewsUrl,
-  book: '/#reservation',
+  book: '/reserve',
 };
 
 function goToTarget(target: string) {

@@ -4,12 +4,12 @@ import { Link } from '../lib/router';
 
 const QUICK_LINKS = [
   { label: 'Home', href: '/' },
-  { label: 'About Us', href: '/#about' },
+  { label: 'About Us', href: '/about' },
   { label: 'Full Menu', href: '/menu' },
-  { label: 'Gallery', href: '/#gallery' },
-  { label: 'Guest Reviews', href: '/#reviews' },
-  { label: 'Reserve a Table', href: '/#reservation' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'Gallery', href: '/gallery' },
+  { label: 'Guest Reviews', href: '/reviews' },
+  { label: 'Reserve a Table', href: '/reserve' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 export function Footer() {

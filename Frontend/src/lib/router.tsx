@@ -75,15 +75,16 @@ export function Link({ href, onClick, children, ...rest }: LinkProps) {
     }
 
     event.preventDefault();
-    if (!samePath) {
+    if (!samePath || window.location.hash) {
       window.history.pushState({}, '', url.pathname + url.search + url.hash);
       window.dispatchEvent(new PopStateEvent('popstate'));
-      if (!url.hash) {
-        window.scrollTo({ top: 0, behavior: 'instant' });
-      }
     }
     if (url.hash) {
       window.requestAnimationFrame(() => scrollToHash(url.hash));
+    } else if (!samePath) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }
 

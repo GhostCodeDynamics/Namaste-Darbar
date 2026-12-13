@@ -2,9 +2,14 @@ import { useEffect, useState } from 'react';
 import { QrAudio } from './components/QrAudio';
 import { GooglePlaceProvider } from './context/GooglePlaceContext';
 import { useRoute } from './lib/router';
+import { AboutPage } from './pages/AboutPage';
+import { ContactPage } from './pages/ContactPage';
+import { GalleryPage } from './pages/GalleryPage';
 import { Home } from './pages/Home';
 import { MenuPage } from './pages/MenuPage';
 import { QrRedirect } from './pages/QrRedirect';
+import { ReservationPage } from './pages/ReservationPage';
+import { ReviewsPage } from './pages/ReviewsPage';
 
 export default function App() {
   const [mapsQuotaExceeded, setMapsQuotaExceeded] = useState(false);
@@ -20,8 +25,18 @@ export default function App() {
 
   const page = path.startsWith('/q/') ? (
     <QrRedirect slug={path.slice(3)} />
+  ) : path === '/about' ? (
+    <AboutPage />
   ) : path === '/menu' ? (
     <MenuPage />
+  ) : path === '/gallery' ? (
+    <GalleryPage />
+  ) : path === '/reviews' ? (
+    <ReviewsPage />
+  ) : path === '/contact' ? (
+    <ContactPage />
+  ) : path === '/reserve' || path === '/reservation' ? (
+    <ReservationPage />
   ) : (
     <Home />
   );

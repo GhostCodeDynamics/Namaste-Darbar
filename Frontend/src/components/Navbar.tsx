@@ -1,21 +1,22 @@
 import { useEffect, useState } from 'react';
 import { Menu, Phone, X } from 'lucide-react';
 import { RESTAURANT_INFO } from '../data/restaurant';
-import { Link } from '../lib/router';
+import { Link, useRoute } from '../lib/router';
 import { BrandLogo } from './BrandLogo';
 
 const NAV_LINKS = [
   { label: 'Home', href: '/' },
-  { label: 'About', href: '/#about' },
+  { label: 'About', href: '/about' },
   { label: 'Menu', href: '/menu' },
-  { label: 'Gallery', href: '/#gallery' },
-  { label: 'Reviews', href: '/#reviews' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'Gallery', href: '/gallery' },
+  { label: 'Reviews', href: '/reviews' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const activePath = useRoute();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -63,15 +64,23 @@ export function Navbar() {
           aria-label="Primary navigation"
           className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#5C5650]"
         >
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="relative py-1 whitespace-nowrap shrink-0 hover:text-[#161412] transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:w-0 after:bg-[#C83226] after:transition-all after:duration-200 hover:after:w-full"
-            >
-              {link.label}
-            </Link>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const isActive = activePath === link.href;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={isActive ? 'page' : undefined}
+                className={`relative py-1 whitespace-nowrap shrink-0 transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:bg-[#C83226] after:transition-all after:duration-200 ${
+                  isActive
+                    ? 'text-[#161412] font-semibold after:w-full'
+                    : 'hover:text-[#161412] after:w-0 hover:after:w-full'
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </nav>
 
         {/* Zone 3: Right-Side Action & Mobile Toggle */}
@@ -85,7 +94,7 @@ export function Navbar() {
           </a>
 
           <Link
-            href="/#reservation"
+            href="/reserve"
             className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-[#C83226] hover:bg-[#A8241A] transition-colors rounded-xl whitespace-nowrap shrink-0"
           >
             Reserve a Table
@@ -111,21 +120,27 @@ export function Navbar() {
           className="lg:hidden bg-white border-t border-black/[0.06] px-5 pt-3 pb-6 shadow-xl max-h-[calc(100dvh-4rem)] overflow-y-auto"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col divide-y divide-black/[0.06]">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={handleLinkClick}
-                className="py-3.5 text-base font-medium text-[#161412] hover:text-[#C83226] transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const isActive = activePath === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={handleLinkClick}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`py-3.5 text-base font-medium transition-colors ${
+                    isActive ? 'text-[#C83226] font-semibold' : 'text-[#161412] hover:text-[#C83226]'
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </nav>
 
           <div className="mt-5 pt-4 border-t border-black/[0.06] grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Link
-              href="/#reservation"
+              href="/reserve"
               onClick={handleLinkClick}
               className="flex items-center justify-center min-h-[44px] px-5 py-2.5 text-sm font-semibold text-white bg-[#C83226] hover:bg-[#A8241A] transition-colors rounded-xl"
             >

@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { About } from '../components/About';
 import { BackToTop } from '../components/BackToTop';
 import { Contact } from '../components/Contact';
@@ -12,6 +13,10 @@ import { VisitUs } from '../components/VisitUs';
 import { WhyChooseUs } from '../components/WhyChooseUs';
 
 export function Home() {
+  useEffect(() => {
+    document.title = 'Namaste Darbar Tarapur – Royal Indian & Family Restaurant';
+  }, []);
+
   return (
     <div className="min-h-screen flex flex-col bg-[#FAFAF8] text-[#161412] overflow-x-clip">
       <a
