@@ -5,8 +5,10 @@ import { Music, Pause } from 'lucide-react';
  * Background music that plays ONCE when the visitor arrived through one of
  * the dynamic QR codes (/q/:slug sets a session flag before redirecting).
  *
- * Browsers block audio autoplay until the user interacts with the page, so
- * when autoplay is refused a small "Play music" control is shown instead.
+ * Mobile browsers refuse audio autoplay until the user touches the page, so:
+ *  1. we try to play immediately,
+ *  2. if that is refused we start on the very first touch / scroll / key press,
+ *  3. and as a last resort a small "Play music" control is shown.
  */
 const TRACK_URL = '/assets/line2_neerja_FINAL_bg.mp3';
 const FLAG = 'nd_qr_scan';
@@ -23,9 +25,11 @@ function getAudio(): HTMLAudioElement {
   return sharedAudio;
 }
 
+const GESTURES = ['pointerdown', 'touchstart', 'click', 'keydown', 'wheel'] as const;
+
 export function QrAudio() {
-  const [visible, setVisible] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const [needsTap, setNeedsTap] = useState(false);
 
   useEffect(() => {
     const audio = getAudio();
@@ -33,27 +37,46 @@ export function QrAudio() {
 
     const onEnded = () => {
       setPlaying(false);
-      setVisible(false);
+      setNeedsTap(false);
       sessionStorage.setItem(FLAG, 'done');
     };
     audio.addEventListener('ended', onEnded);
 
-    if (!audio.paused) {
-      // Already playing from a previous page in this session
-      setVisible(true);
-      setPlaying(true);
-    } else if (fromQr) {
-      setVisible(true);
+    const start = () => {
+      if (!audio.paused) return;
       audio
         .play()
         .then(() => {
           setPlaying(true);
-          sessionStorage.setItem(FLAG, 'done'); // never restart automatically
+          setNeedsTap(false);
+          sessionStorage.setItem(FLAG, 'done');
+          GESTURES.forEach((event) => window.removeEventListener(event, start));
         })
-        .catch(() => setPlaying(false)); // autoplay blocked -> user taps the control
+        .catch(() => setNeedsTap(true));
+    };
+
+    if (!audio.paused) {
+      setPlaying(true);
+    } else if (fromQr) {
+      audio
+        .play()
+        .then(() => {
+          setPlaying(true);
+          sessionStorage.setItem(FLAG, 'done');
+        })
+        .catch(() => {
+          // Autoplay blocked: start on the first interaction with the page.
+          setNeedsTap(true);
+          GESTURES.forEach((event) =>
+            window.addEventListener(event, start, { passive: true }),
+          );
+        });
     }
 
-    return () => audio.removeEventListener('ended', onEnded);
+    return () => {
+      audio.removeEventListener('ended', onEnded);
+      GESTURES.forEach((event) => window.removeEventListener(event, start));
+    };
   }, []);
 
   function toggle() {
@@ -63,15 +86,17 @@ export function QrAudio() {
         .play()
         .then(() => {
           setPlaying(true);
+          setNeedsTap(false);
           sessionStorage.setItem(FLAG, 'done');
         })
-        .catch(() => setPlaying(false));
+        .catch(() => setNeedsTap(true));
     } else {
       audio.pause();
       setPlaying(false);
     }
   }
 
+  const visible = playing || needsTap;
   if (!visible) return null;
 
   return (
