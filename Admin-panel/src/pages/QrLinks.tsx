@@ -6,12 +6,14 @@ import {
   ExternalLink,
   Link2,
   Plus,
+  Printer,
   QrCode,
   Save,
   ScanLine,
   Trash2,
 } from 'lucide-react';
 import { api, apiUrl } from '../lib/api';
+import { printQrCard } from '../lib/printCard';
 import { formatDateTime } from '../lib/format';
 import type { QrLink } from '../lib/types';
 import {
@@ -267,6 +269,24 @@ export function QrLinks() {
                     >
                       <Download className="w-3.5 h-3.5" />
                       QR download
+                    </Button>
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => {
+                        const opened = printQrCard({
+                          slug: link.slug,
+                          title: labels[link.slug] ?? link.label,
+                          qrSrc: apiUrl(`/api/qr/${link.slug}?size=800`),
+                          stableUrl,
+                        });
+                        if (!opened) {
+                          setError('Print window block ho gaya - browser mein popups allow karein.');
+                        }
+                      }}
+                    >
+                      <Printer className="w-3.5 h-3.5" />
+                      Print card
                     </Button>
                     <a
                       href={targets[link.slug] ?? link.target}

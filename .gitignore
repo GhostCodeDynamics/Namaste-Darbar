@@ -11,5 +11,5 @@ coverage/
 Backend-server/data/db.json
 Backend-server/data/db.backup-*.json
 
-# Generated PDF previews / temp files
-Menu-PDF/out/
+# Menu PDF generator scratch files
+Menu-PDF/.tmp/

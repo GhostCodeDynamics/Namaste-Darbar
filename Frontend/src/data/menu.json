@@ -38,7 +38,7 @@
     },
     {
       "id": "starter",
-      "name": "Starter",
+      "name": "Starters",
       "items": [
         {
           "id": "chicken-lollipop-6pc",
@@ -212,7 +212,7 @@
     },
     {
       "id": "roll",
-      "name": "Roll",
+      "name": "Rolls",
       "items": [
         {
           "id": "veg-roll",
@@ -437,7 +437,7 @@
     },
     {
       "id": "65",
-      "name": "65",
+      "name": "65 Specials",
       "items": [
         {
           "id": "soyabean-65",
@@ -956,7 +956,7 @@
     },
     {
       "id": "veg",
-      "name": "Veg",
+      "name": "Veg Curries",
       "items": [
         {
           "id": "seasonal-tawa-fry-bhujia",
@@ -1673,7 +1673,7 @@
     },
     {
       "id": "dessert",
-      "name": "Dessert",
+      "name": "Desserts",
       "items": [
         {
           "id": "dahi",
@@ -1697,7 +1697,7 @@
     },
     {
       "id": "drink",
-      "name": "Drink",
+      "name": "Drinks",
       "items": [
         {
           "id": "water-bottle",
