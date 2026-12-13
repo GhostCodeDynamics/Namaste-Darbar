@@ -22,11 +22,11 @@ export function Footer() {
           <div className="lg:col-span-4">
             <Link href="/" className="block group max-w-[330px]">
               <img
-                src="/assets/brand/namaste-darbar-logo.png"
+                src="/assets/brand/namaste-darbar-lockup-dark.png"
                 alt="Namaste Darbar - A Complete Family Restaurant"
                 className="w-full h-auto transition-opacity group-hover:opacity-90"
               />
-              <span className="block mt-3 text-xs text-white/65">
+              <span className="block mt-2 text-xs text-white/65">
                 {RESTAURANT_INFO.tagline}
               </span>
             </Link>

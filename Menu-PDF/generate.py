@@ -383,25 +383,40 @@ def build_menu_pdf(menu, out_path):
             width=0,
         )
 
-    logo = circular_logo()
-    logo_size = 92
-    cover.insert_image(
-        fitz.Rect((PAGE_W - logo_size) / 2, 92, (PAGE_W + logo_size) / 2, 92 + logo_size),
-        filename=logo,
+    lockup = os.path.join(
+        ROOT, "Frontend", "public", "assets", "brand", "namaste-darbar-lockup-light.png"
     )
+    if os.path.exists(lockup):
+        lockup_w = 330.0
+        lockup_h = lockup_w * 360 / 1440
+        cover.insert_image(
+            fitz.Rect(
+                (PAGE_W - lockup_w) / 2, 100, (PAGE_W + lockup_w) / 2, 100 + lockup_h
+            ),
+            filename=lockup,
+        )
+        ornament_divider(cover, 218, 110, PAGE_W - 110)
+        title_y = 268
+    else:
+        logo = circular_logo()
+        logo_size = 92
+        cover.insert_image(
+            fitz.Rect((PAGE_W - logo_size) / 2, 92, (PAGE_W + logo_size) / 2, 92 + logo_size),
+            filename=logo,
+        )
+        draw_text(cover, PAGE_W / 2, 232, "NAMASTE DARBAR", "display", 29, MAROON, tracking=3.2, align="center")
+        draw_text(
+            cover, PAGE_W / 2, 252, "A COMPLETE FAMILY RESTAURANT", "sans", 8.2, GOLD, tracking=3.4, align="center"
+        )
+        ornament_divider(cover, 278, 110, PAGE_W - 110)
+        title_y = 322
 
-    draw_text(cover, PAGE_W / 2, 232, "NAMASTE DARBAR", "display", 29, MAROON, tracking=3.2, align="center")
-    draw_text(
-        cover, PAGE_W / 2, 252, "A COMPLETE FAMILY RESTAURANT", "sans", 8.2, GOLD, tracking=3.4, align="center"
-    )
-    ornament_divider(cover, 278, 110, PAGE_W - 110)
-
-    draw_text(cover, PAGE_W / 2, 322, "FOOD MENU", "sansb", 10, GOLD, tracking=6, align="center")
-    draw_text(cover, PAGE_W / 2, 372, "Menu", "display", 54, MAROON, align="center")
+    draw_text(cover, PAGE_W / 2, title_y, "FOOD MENU", "sansb", 10, GOLD, tracking=6, align="center")
+    draw_text(cover, PAGE_W / 2, title_y + 50, "Menu", "display", 54, MAROON, align="center")
     draw_text(
         cover,
         PAGE_W / 2,
-        398,
+        title_y + 76,
         "Taste the Royal Flavors of India",
         "italic",
         12.5,
