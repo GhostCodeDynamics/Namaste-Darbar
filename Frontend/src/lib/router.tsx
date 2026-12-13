@@ -21,16 +21,27 @@ export function useRoute(): string {
   return path;
 }
 
+function scrollToHash(hash: string, attempt = 0) {
+  const id = hash.slice(1);
+  if (!id) return;
+  const el = document.getElementById(id);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth' });
+    return;
+  }
+  if (attempt < 8) {
+    window.requestAnimationFrame(() => scrollToHash(hash, attempt + 1));
+  }
+}
+
 export function navigate(to: string) {
   const url = new URL(to, window.location.origin);
   window.history.pushState({}, '', url.pathname + url.search + url.hash);
   window.dispatchEvent(new PopStateEvent('popstate'));
   if (url.hash) {
-    window.requestAnimationFrame(() => {
-      document.getElementById(url.hash.slice(1))?.scrollIntoView({ behavior: 'smooth' });
-    });
+    window.requestAnimationFrame(() => scrollToHash(url.hash));
   } else {
-    window.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }
 }
 
@@ -67,12 +78,12 @@ export function Link({ href, onClick, children, ...rest }: LinkProps) {
     if (!samePath) {
       window.history.pushState({}, '', url.pathname + url.search + url.hash);
       window.dispatchEvent(new PopStateEvent('popstate'));
-      window.scrollTo({ top: 0 });
+      if (!url.hash) {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
     }
     if (url.hash) {
-      window.requestAnimationFrame(() => {
-        document.getElementById(url.hash.slice(1))?.scrollIntoView({ behavior: 'smooth' });
-      });
+      window.requestAnimationFrame(() => scrollToHash(url.hash));
     }
   }
 
