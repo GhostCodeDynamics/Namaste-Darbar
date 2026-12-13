@@ -1,7 +1,6 @@
 import { Instagram, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { buildWhatsAppUrl, RESTAURANT_INFO, WHATSAPP_MESSAGES } from '../data/restaurant';
 import { Link } from '../lib/router';
-import { BrandLogo } from './BrandLogo';
 
 const QUICK_LINKS = [
   { label: 'Home', href: '/' },
@@ -22,13 +21,10 @@ export function Footer() {
           <div className="lg:col-span-4">
             <Link href="/" className="block group max-w-[330px]">
               <img
-                src="/assets/brand/namaste-darbar-lockup-dark.png"
+                src="/assets/brand/namaste-darbar-logo.png"
                 alt="Namaste Darbar - A Complete Family Restaurant"
                 className="w-full h-auto transition-opacity group-hover:opacity-90"
               />
-              <span className="block mt-2 text-xs text-white/65">
-                {RESTAURANT_INFO.tagline}
-              </span>
             </Link>
 
             <p className="mt-4 text-sm text-white/70 leading-relaxed max-w-sm">
