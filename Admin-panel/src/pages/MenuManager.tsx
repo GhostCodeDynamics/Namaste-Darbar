@@ -10,7 +10,9 @@ import {
   Save,
   Search,
   Trash2,
+  Upload,
   UtensilsCrossed,
+  X,
 } from 'lucide-react';
 import { api } from '../lib/api';
 import { formatPrice, slugify } from '../lib/format';
@@ -64,6 +66,8 @@ interface ItemDraft {
   price: string;
   dietary: Dietary;
   description: string;
+  imageUrl?: string;
+  imageFileId?: string;
   available: boolean;
   featured: boolean;
 }
@@ -80,6 +84,28 @@ function ItemEditor({
   onSave: (draft: ItemDraft, id: string) => void;
 }) {
   const [form, setForm] = useState<ItemDraft>(draft);
+  const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState('');
+
+  async function handlePhotoUpload(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    setUploading(true);
+    setUploadError('');
+    try {
+      const res = await api.uploadImage(file, 'menu');
+      setForm((prev) => ({
+        ...prev,
+        imageUrl: res.image.url,
+        imageFileId: res.image.fileId,
+      }));
+    } catch (err) {
+      setUploadError(err instanceof Error ? err.message : 'Photo upload nahi ho paayi.');
+    } finally {
+      setUploading(false);
+    }
+  }
 
   const id = useMemo(() => {
     if (!form.isNew) return form.originalId!;
@@ -95,10 +121,10 @@ function ItemEditor({
       onClose={onCancel}
       footer={
         <>
-          <Button variant="secondary" onClick={onCancel}>
+          <Button variant="secondary" onClick={onCancel} disabled={uploading}>
             Cancel
           </Button>
-          <Button disabled={!form.name.trim()} onClick={() => onSave(form, id)}>
+          <Button disabled={!form.name.trim() || uploading} onClick={() => onSave(form, id)}>
             <Check className="w-4 h-4" />
             Save item
           </Button>
@@ -153,6 +179,46 @@ function ItemEditor({
             placeholder="Short tasty description…"
           />
         </Field>
+
+        <div>
+          <span className="block text-xs font-semibold text-[#161412] mb-1.5">
+            Dish photo (optional · ImageKit)
+          </span>
+          {uploadError && <Banner type="error">{uploadError}</Banner>}
+          {form.imageUrl ? (
+            <div className="mt-1.5 flex items-center gap-3 p-2.5 rounded-xl border border-black/[0.08] bg-[#FAFAF8]">
+              <img
+                src={`${form.imageUrl}?tr=w-160,h-160,fo-auto`}
+                alt={form.name || 'Dish preview'}
+                className="w-16 h-16 rounded-lg object-cover shrink-0 bg-[#F4F2EE]"
+              />
+              <div className="min-w-0 flex-1">
+                <p className="text-xs font-semibold text-[#161412]">ImageKit photo attached</p>
+                <p className="text-[11px] text-[#5C5650] truncate">{form.imageUrl}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setForm({ ...form, imageUrl: undefined, imageFileId: undefined })}
+                aria-label="Remove dish photo"
+                className="w-8 h-8 rounded-lg hover:bg-[#C83226]/10 text-[#C83226] flex items-center justify-center shrink-0 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          ) : (
+            <label className="mt-1.5 flex items-center justify-center gap-2 p-3 rounded-xl border border-dashed border-black/[0.15] bg-[#FAFAF8] hover:border-[#C83226] text-xs font-semibold text-[#161412] cursor-pointer transition-colors">
+              <Upload className="w-4 h-4 text-[#C83226]" />
+              <span>{uploading ? 'Uploading to ImageKit…' : 'Upload dish photo'}</span>
+              <input
+                type="file"
+                accept="image/*"
+                disabled={uploading}
+                onChange={handlePhotoUpload}
+                className="sr-only"
+              />
+            </label>
+          )}
+        </div>
 
         <div className="grid grid-cols-2 gap-3">
           <label className="flex items-center gap-2.5 p-3 rounded-xl border border-black/[0.08] bg-[#FAFAF8] cursor-pointer">
@@ -303,6 +369,8 @@ export function MenuManager() {
       price: item.price,
       dietary: item.dietary,
       description: item.description || '',
+      imageUrl: item.imageUrl,
+      imageFileId: item.imageFileId,
       available: item.available,
       featured: item.featured,
     });
@@ -317,6 +385,8 @@ export function MenuManager() {
       available: draft.available,
       featured: draft.featured,
       ...(draft.description.trim() ? { description: draft.description.trim() } : {}),
+      ...(draft.imageUrl ? { imageUrl: draft.imageUrl } : {}),
+      ...(draft.imageFileId ? { imageFileId: draft.imageFileId } : {}),
     };
 
     mutateCategory(draft.categoryId, (category) => {
@@ -432,7 +502,7 @@ export function MenuManager() {
 
       <div className="grid lg:grid-cols-[280px_1fr] gap-4 sm:gap-5 items-start">
         {/* Categories */}
-        <Card className="p-3 lg:sticky lg:top-4">
+        <Card className="p-3 lg:sticky lg:top-4 min-w-0">
           <div className="flex items-center justify-between gap-2 px-2 pt-1 pb-2">
             <h2 className="text-xs font-bold uppercase tracking-wider text-[#5C5650]">
               Categories
@@ -576,6 +646,14 @@ export function MenuManager() {
                         item.available ? '' : 'bg-[#F4F2EE]/50'
                       }`}
                     >
+                      {item.imageUrl && (
+                        <img
+                          src={`${item.imageUrl}?tr=w-120,h-120,fo-auto`}
+                          alt={item.name}
+                          className="w-11 h-11 rounded-lg object-cover shrink-0 bg-[#F4F2EE] border border-black/[0.06]"
+                          loading="lazy"
+                        />
+                      )}
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-1.5">
                           <p className="text-sm font-semibold text-[#161412]">{item.name}</p>

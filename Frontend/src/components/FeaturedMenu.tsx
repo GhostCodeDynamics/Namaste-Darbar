@@ -4,6 +4,7 @@ import {
   FALLBACK_MENU,
   fetchMenu,
   formatPrice,
+  imageKitSrc,
   type Menu,
   type MenuCategory,
 } from '../data/menu';
@@ -179,6 +180,16 @@ export function FeaturedMenu() {
                 className="group bg-white rounded-2xl p-5 flex flex-col justify-between shadow-[0_2px_12px_rgba(22,20,18,0.04)] hover:shadow-[0_12px_32px_rgba(22,20,18,0.09)] transition-all duration-200 hover:-translate-y-0.5 border border-black/[0.03]"
               >
                 <div>
+                  {item.imageUrl && (
+                    <div className="mb-3.5 rounded-xl overflow-hidden aspect-[16/10] bg-[#F4F2EE]">
+                      <img
+                        src={imageKitSrc(item.imageUrl, 'w-640,h-400,fo-auto')}
+                        alt={item.name}
+                        loading="lazy"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  )}
                   <div className="flex items-center justify-between gap-2 text-[11px] text-[#5C5650]">
                     <span className="font-semibold uppercase tracking-wider text-[#C83226]">
                       {item.categoryName}

@@ -193,7 +193,10 @@ export function Dashboard({ onNavigate }: { onNavigate: (page: PageId) => void }
                       <div className="min-w-0 flex-1">
                         <p className="text-xs font-semibold truncate">{booking.name}</p>
                         <p className="text-[11px] text-[#5C5650] truncate">
-                          {booking.date} · {booking.time} · {booking.guests} guests
+                          {booking.date} · {booking.time} ·{' '}
+                          {/guest|group/i.test(booking.guests)
+                            ? booking.guests
+                            : `${booking.guests} guests`}
                         </p>
                       </div>
                       <StatusBadge status={booking.status} />

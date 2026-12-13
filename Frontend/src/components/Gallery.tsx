@@ -1,8 +1,17 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, Expand, ExternalLink, Instagram, Loader2, X } from 'lucide-react';
 import { useGooglePlace, type PlacePhotoAttribution } from '../context/GooglePlaceContext';
+import { API_BASE_URL, imageKitSrc } from '../data/menu';
 import { GALLERY_PHOTOS, RESTAURANT_INFO } from '../data/restaurant';
 import { ImageWithFallback } from './ImageWithFallback';
+
+interface UploadedGalleryRecord {
+  id: string;
+  title: string;
+  category: string;
+  caption?: string;
+  url: string;
+}
 
 interface DisplayPhotoItem {
   id: string;
@@ -20,27 +29,56 @@ interface DisplayPhotoItem {
 
 export function Gallery() {
   const { photos: liveGooglePhotos, loading, place } = useGooglePlace();
+  const [uploadedPhotos, setUploadedPhotos] = useState<UploadedGalleryRecord[]>([]);
   const [viewMode, setViewMode] = useState<'live' | 'curated'>('live');
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
-  const officialUploadedPhotos = useMemo(
-    () =>
-      GALLERY_PHOTOS.filter((photo) => !photo.isIllustrative).map(
-        (photo): DisplayPhotoItem => ({
-          id: `official-${photo.id}`,
-          src: photo.src,
-          lightboxSrc: photo.src,
-          alt: photo.alt,
-          title: photo.title,
-          category: 'Official Restaurant Photo',
-          caption: photo.caption,
-          isLiveGooglePhoto: false,
-          isOfficialUpload: true,
-          attributions: [],
-        })
-      ),
-    []
-  );
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`${API_BASE_URL}/api/gallery`, { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { items?: UploadedGalleryRecord[] } | null) => {
+        if (!controller.signal.aborted && Array.isArray(data?.items)) {
+          setUploadedPhotos(data.items);
+        }
+      })
+      .catch(() => {
+        // Fallback silently to bundled/Google photos if backend is unreachable.
+      });
+    return () => controller.abort();
+  }, []);
+
+  const officialUploadedPhotos = useMemo(() => {
+    const adminManaged: DisplayPhotoItem[] = uploadedPhotos.map((photo) => ({
+      id: `ik-${photo.id}`,
+      src: imageKitSrc(photo.url, 'w-800,h-600,fo-auto'),
+      lightboxSrc: imageKitSrc(photo.url, 'w-1400,fo-auto'),
+      alt: photo.caption || `${photo.title} at Namaste Darbar, Tarapur`,
+      title: photo.title,
+      category: photo.category || 'Official Restaurant Photo',
+      caption: photo.caption || 'Official photo from Namaste Darbar, Tarapur.',
+      isLiveGooglePhoto: false,
+      isOfficialUpload: true,
+      attributions: [],
+    }));
+
+    const bundledOfficial: DisplayPhotoItem[] = GALLERY_PHOTOS.filter((photo) => !photo.isIllustrative).map(
+      (photo): DisplayPhotoItem => ({
+        id: `official-${photo.id}`,
+        src: photo.src,
+        lightboxSrc: photo.src,
+        alt: photo.alt,
+        title: photo.title,
+        category: 'Official Restaurant Photo',
+        caption: photo.caption,
+        isLiveGooglePhoto: false,
+        isOfficialUpload: true,
+        attributions: [],
+      }),
+    );
+
+    return [...adminManaged, ...bundledOfficial];
+  }, [uploadedPhotos]);
 
   const hasLivePhotos = liveGooglePhotos.length > 0;
   const effectiveMode = hasLivePhotos ? viewMode : 'curated';
@@ -62,7 +100,7 @@ export function Gallery() {
       return [...officialUploadedPhotos, ...liveMapped];
     }
 
-    return GALLERY_PHOTOS.map((photo) => ({
+    const curated = GALLERY_PHOTOS.map((photo) => ({
       id: photo.id,
       src: photo.src,
       lightboxSrc: photo.src,
@@ -74,6 +112,9 @@ export function Gallery() {
       isOfficialUpload: !photo.isIllustrative,
       attributions: [],
     }));
+
+    const adminOnly = officialUploadedPhotos.filter((item) => item.id.startsWith('ik-'));
+    return [...adminOnly, ...curated];
   }, [effectiveMode, hasLivePhotos, liveGooglePhotos, officialUploadedPhotos, place?.googleMapsURI]);
 
   useEffect(() => {

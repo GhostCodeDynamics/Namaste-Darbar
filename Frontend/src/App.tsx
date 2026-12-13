@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { QrAudio } from './components/QrAudio';
 import { GooglePlaceProvider } from './context/GooglePlaceContext';
 import { useRoute } from './lib/router';
 import { Home } from './pages/Home';
@@ -47,6 +48,7 @@ export default function App() {
         </div>
       )}
       {page}
+      <QrAudio hidden={path.startsWith('/q/')} />
     </GooglePlaceProvider>
   );
 }

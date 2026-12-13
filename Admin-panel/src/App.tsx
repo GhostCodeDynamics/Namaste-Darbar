@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import {
   CalendarCheck,
+  Image as ImageIcon,
   LayoutDashboard,
   LogOut,
   QrCode,
@@ -11,15 +12,17 @@ import { getToken, setToken } from './lib/api';
 import { Login } from './pages/Login';
 import { Dashboard } from './pages/Dashboard';
 import { MenuManager } from './pages/MenuManager';
+import { GalleryManager } from './pages/GalleryManager';
 import { QrLinks } from './pages/QrLinks';
 import { Bookings } from './pages/Bookings';
 import { SettingsPage } from './pages/SettingsPage';
 
-export type PageId = 'dashboard' | 'menu' | 'qr' | 'bookings' | 'settings';
+export type PageId = 'dashboard' | 'menu' | 'gallery' | 'qr' | 'bookings' | 'settings';
 
 const NAV: { id: PageId; label: string; short: string; icon: typeof LayoutDashboard }[] = [
   { id: 'dashboard', label: 'Dashboard', short: 'Home', icon: LayoutDashboard },
   { id: 'menu', label: 'Menu Manager', short: 'Menu', icon: UtensilsCrossed },
+  { id: 'gallery', label: 'Gallery Photos', short: 'Photos', icon: ImageIcon },
   { id: 'qr', label: 'QR & Links', short: 'QR', icon: QrCode },
   { id: 'bookings', label: 'Bookings', short: 'Bookings', icon: CalendarCheck },
   { id: 'settings', label: 'Settings', short: 'Settings', icon: Settings },
@@ -46,7 +49,7 @@ export default function App() {
   const current = NAV.find((entry) => entry.id === page)!;
 
   return (
-    <div className="min-h-screen bg-[#FAFAF8] text-[#161412] flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-[#FAFAF8] text-[#161412] flex flex-col lg:flex-row overflow-x-clip">
       {/* Desktop sidebar */}
       <aside className="hidden lg:flex w-64 xl:w-72 shrink-0 flex-col bg-[#161412] text-white min-h-screen sticky top-0 max-h-screen">
         <div className="px-6 py-6 flex items-center gap-3 border-b border-white/10">
@@ -114,9 +117,10 @@ export default function App() {
 
       {/* Content */}
       <main className="flex-1 min-w-0 pb-24 lg:pb-8">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 lg:py-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 lg:py-8 min-w-0">
           {page === 'dashboard' && <Dashboard onNavigate={setPage} />}
           {page === 'menu' && <MenuManager />}
+          {page === 'gallery' && <GalleryManager />}
           {page === 'qr' && <QrLinks />}
           {page === 'bookings' && <Bookings />}
           {page === 'settings' && <SettingsPage />}
@@ -128,7 +132,7 @@ export default function App() {
         aria-label="Admin sections"
         className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-black/[0.08] safe-bottom"
       >
-        <div className="grid grid-cols-5">
+        <div className="grid grid-cols-6">
           {NAV.map(({ id, short, icon: Icon }) => (
             <button
               key={id}
@@ -140,11 +144,11 @@ export default function App() {
               }`}
             >
               <span
-                className={`w-9 h-6 rounded-full flex items-center justify-center transition-colors ${
+                className={`w-8 h-6 rounded-full flex items-center justify-center transition-colors ${
                   page === id ? 'bg-[#C83226]/10' : ''
                 }`}
               >
-                <Icon className="w-[18px] h-[18px]" />
+                <Icon className="w-[17px] h-[17px]" />
               </span>
               {short}
             </button>

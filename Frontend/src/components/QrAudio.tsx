@@ -1,17 +1,21 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Music, Pause } from 'lucide-react';
 
 /**
- * Background music that plays ONCE when the visitor arrived through one of
- * the dynamic QR codes (/q/:slug sets a session flag before redirecting).
+ * Background music that plays ONCE when the visitor arrives through a QR code
+ * (/q/:slug sets the session flag before redirecting).
  *
- * Mobile browsers refuse audio autoplay until the user touches the page, so:
- *  1. we try to play immediately,
- *  2. if that is refused we start on the very first touch / scroll / key press,
- *  3. and as a last resort a small "Play music" control is shown.
+ * Mobile browsers (iOS Safari & Android Chrome) block unmuted audio autoplay until
+ * a valid user activation (tap/click). So we:
+ *  1. preload the MP3 during /q/:slug,
+ *  2. try to play immediately on mount,
+ *  3. if blocked, unlock synchronously on the very first tap/click anywhere
+ *     (touchend, pointerup, click, keydown in capture phase),
+ *  4. and show a clear floating control so visitors can tap to play or pause.
  */
 const TRACK_URL = '/assets/line2_neerja_FINAL_bg.mp3';
 const FLAG = 'nd_qr_scan';
+const QR_EVENT = 'nd:qr-scan';
 
 let sharedAudio: HTMLAudioElement | null = null;
 
@@ -21,61 +25,171 @@ function getAudio(): HTMLAudioElement {
     sharedAudio.loop = false;
     sharedAudio.volume = 0.45;
     sharedAudio.preload = 'auto';
+    sharedAudio.setAttribute('playsinline', '');
   }
   return sharedAudio;
 }
 
-const GESTURES = ['pointerdown', 'touchstart', 'click', 'keydown', 'wheel'] as const;
+export function preloadQrAudio() {
+  try {
+    const audio = getAudio();
+    if (audio.readyState === 0) {
+      audio.load();
+    }
+  } catch {
+    // Ignore preload failures on restricted browsers.
+  }
+}
 
-export function QrAudio() {
+export function markQrScan() {
+  try {
+    sessionStorage.setItem(FLAG, '1');
+    window.dispatchEvent(new Event(QR_EVENT));
+  } catch {
+    // Ignore storage errors in private mode.
+  }
+}
+
+function consumeQrQueryFlag(): boolean {
+  try {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get('qr') === '1') {
+      sessionStorage.setItem(FLAG, '1');
+      url.searchParams.delete('qr');
+      const clean = url.pathname + url.search + url.hash;
+      window.history.replaceState({}, '', clean);
+      return true;
+    }
+  } catch {
+    // Ignore URL errors.
+  }
+  return false;
+}
+
+const UNLOCK_EVENTS = ['touchend', 'pointerup', 'click', 'keydown'] as const;
+
+export function QrAudio({ hidden = false }: { hidden?: boolean }) {
   const [playing, setPlaying] = useState(false);
   const [needsTap, setNeedsTap] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     const audio = getAudio();
-    const fromQr = sessionStorage.getItem(FLAG) === '1';
+
+    let listenersAttached = false;
+
+    const removeUnlockListeners = () => {
+      if (!listenersAttached) return;
+      listenersAttached = false;
+      UNLOCK_EVENTS.forEach((event) =>
+        window.removeEventListener(event, unlockAndPlay, { capture: true }),
+      );
+    };
 
     const onEnded = () => {
       setPlaying(false);
       setNeedsTap(false);
-      sessionStorage.setItem(FLAG, 'done');
+      removeUnlockListeners();
+      try {
+        sessionStorage.setItem(FLAG, 'done');
+      } catch {
+        // Ignore storage errors.
+      }
     };
-    audio.addEventListener('ended', onEnded);
 
-    const start = () => {
-      if (!audio.paused) return;
+    const onPlay = () => {
+      setPlaying(true);
+      setNeedsTap(false);
+      removeUnlockListeners();
+    };
+
+    const onPause = () => {
+      if (!audio.ended) setPlaying(false);
+    };
+
+    audio.addEventListener('ended', onEnded);
+    audio.addEventListener('play', onPlay);
+    audio.addEventListener('pause', onPause);
+
+    const unlockAndPlay = (event: Event) => {
+      // Let the button's own onClick handle taps directly on the control.
+      if (buttonRef.current && event.target instanceof Node && buttonRef.current.contains(event.target)) {
+        return;
+      }
+      if (!audio.paused) {
+        removeUnlockListeners();
+        return;
+      }
       audio
         .play()
         .then(() => {
           setPlaying(true);
           setNeedsTap(false);
-          sessionStorage.setItem(FLAG, 'done');
-          GESTURES.forEach((event) => window.removeEventListener(event, start));
+          try {
+            sessionStorage.setItem(FLAG, 'done');
+          } catch {
+            // Ignore storage errors.
+          }
+          removeUnlockListeners();
         })
-        .catch(() => setNeedsTap(true));
+        .catch(() => {
+          setNeedsTap(true);
+        });
     };
 
-    if (!audio.paused) {
-      setPlaying(true);
-    } else if (fromQr) {
+    const attachUnlockListeners = () => {
+      if (listenersAttached) return;
+      listenersAttached = true;
+      UNLOCK_EVENTS.forEach((event) =>
+        window.addEventListener(event, unlockAndPlay, { capture: true, passive: true }),
+      );
+    };
+
+    const triggerFromQr = () => {
+      const hasQueryFlag = consumeQrQueryFlag();
+      let fromQr = hasQueryFlag;
+      try {
+        fromQr = fromQr || sessionStorage.getItem(FLAG) === '1';
+      } catch {
+        // Ignore storage errors.
+      }
+
+      if (!audio.paused) {
+        setPlaying(true);
+        setNeedsTap(false);
+        return;
+      }
+
+      if (!fromQr) return;
+
+      preloadQrAudio();
       audio
         .play()
         .then(() => {
           setPlaying(true);
-          sessionStorage.setItem(FLAG, 'done');
+          setNeedsTap(false);
+          try {
+            sessionStorage.setItem(FLAG, 'done');
+          } catch {
+            // Ignore storage errors.
+          }
         })
         .catch(() => {
-          // Autoplay blocked: start on the first interaction with the page.
+          // Mobile browser blocked unmuted autoplay before first user tap.
           setNeedsTap(true);
-          GESTURES.forEach((event) =>
-            window.addEventListener(event, start, { passive: true }),
-          );
+          attachUnlockListeners();
         });
-    }
+    };
+
+    triggerFromQr();
+    window.addEventListener(QR_EVENT, triggerFromQr);
 
     return () => {
       audio.removeEventListener('ended', onEnded);
-      GESTURES.forEach((event) => window.removeEventListener(event, start));
+      audio.removeEventListener('play', onPlay);
+      audio.removeEventListener('pause', onPause);
+      window.removeEventListener(QR_EVENT, triggerFromQr);
+      removeUnlockListeners();
     };
   }, []);
 
@@ -87,31 +201,40 @@ export function QrAudio() {
         .then(() => {
           setPlaying(true);
           setNeedsTap(false);
-          sessionStorage.setItem(FLAG, 'done');
+          try {
+            sessionStorage.setItem(FLAG, 'done');
+          } catch {
+            // Ignore storage errors.
+          }
         })
         .catch(() => setNeedsTap(true));
     } else {
       audio.pause();
       setPlaying(false);
+      setNeedsTap(true);
     }
   }
 
-  const visible = playing || needsTap;
-  if (!visible) return null;
+  if (hidden || (!playing && !needsTap)) return null;
 
   return (
     <button
+      ref={buttonRef}
       type="button"
       onClick={toggle}
-      aria-label={playing ? 'Pause background music' : 'Play background music'}
-      className="fixed left-4 bottom-4 z-40 inline-flex items-center gap-2 min-h-[40px] px-3.5 rounded-full bg-[#161412] text-white text-xs font-semibold shadow-lg ring-1 ring-white/15 hover:bg-black transition-colors cursor-pointer"
+      aria-label={playing ? 'Pause welcome music' : 'Play welcome music'}
+      className={`fixed left-4 bottom-4 z-40 inline-flex items-center gap-2 min-h-[42px] px-4 rounded-full text-xs font-semibold shadow-lg transition-all cursor-pointer ${
+        playing
+          ? 'bg-[#161412] text-white ring-1 ring-white/15 hover:bg-black'
+          : 'bg-[#C83226] text-white ring-2 ring-[#D99B26]/80 hover:bg-[#A8241A]'
+      }`}
     >
       {playing ? (
-        <Pause className="w-3.5 h-3.5" aria-hidden="true" />
+        <Pause className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
       ) : (
-        <Music className="w-3.5 h-3.5" aria-hidden="true" />
+        <Music className="w-3.5 h-3.5 shrink-0 animate-pulse" aria-hidden="true" />
       )}
-      {playing ? 'Pause music' : 'Play music'}
+      <span>{playing ? 'Pause music' : 'Tap to play music'}</span>
     </button>
   );
 }

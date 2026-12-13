@@ -1,12 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Download, Flame, Search, UtensilsCrossed, X } from 'lucide-react';
 import { Navbar } from '../components/Navbar';
-import { QrAudio } from '../components/QrAudio';
 import { Footer } from '../components/Footer';
 import { BackToTop } from '../components/BackToTop';
 import { DietaryMark, PriceTag } from '../components/MenuShared';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
-import { countItems, fetchMenu, type Menu, type MenuItem } from '../data/menu';
+import { countItems, fetchMenu, imageKitSrc, type Menu, type MenuItem } from '../data/menu';
 import { buildWhatsAppUrl, WHATSAPP_MESSAGES } from '../data/restaurant';
 
 type DietFilter = 'all' | 'veg' | 'non-veg';
@@ -90,19 +89,19 @@ export function MenuPage() {
             src="/assets/menu-hero-bg.jpg"
             alt=""
             aria-hidden="true"
-            className="absolute inset-0 w-full h-full object-cover object-center opacity-45"
+            className="absolute inset-0 w-full h-full object-cover object-center opacity-85"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#161412]/90 via-[#161412]/65 to-[#161412]/80"
+            className="absolute inset-0 bg-gradient-to-r from-[#161412]/75 via-[#161412]/25 to-[#161412]/50"
           />
           <div
             aria-hidden="true"
-            className="absolute -top-28 right-0 w-72 h-72 rounded-full bg-[#C83226]/20 blur-3xl"
+            className="absolute -top-28 right-0 w-72 h-72 rounded-full bg-[#C83226]/15 blur-3xl"
           />
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 md:py-12">
             <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
+              <div className="drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
                 <p className="text-[10px] sm:text-xs font-semibold tracking-[0.24em] uppercase text-[#D99B26]">
                   Namaste Darbar · Tarapur
                 </p>
@@ -328,26 +327,36 @@ export function MenuPage() {
                         {section.items.map((item) => (
                           <li
                             key={item.id}
-                            className="py-2.5 border-b border-black/[0.05] last:border-b-0"
+                            className="py-2.5 border-b border-black/[0.05] last:border-b-0 flex items-start gap-3"
                           >
-                            <div className="flex items-baseline gap-2">
-                              <span className="shrink-0 self-center">
-                                <DietaryMark dietary={item.dietary} withLabel={false} />
-                              </span>
-                              <span className="text-[14px] sm:text-[15px] font-medium text-[#161412] leading-snug">
-                                {item.name}
-                              </span>
-                              <span
-                                aria-hidden="true"
-                                className="flex-1 min-w-[12px] border-b border-dotted border-[#161412]/25 translate-y-[-3px]"
+                            {item.imageUrl && (
+                              <img
+                                src={imageKitSrc(item.imageUrl, 'w-140,h-140,fo-auto')}
+                                alt={item.name}
+                                loading="lazy"
+                                className="w-11 h-11 rounded-xl object-cover shrink-0 bg-[#F4F2EE] border border-black/[0.06] mt-0.5"
                               />
-                              <PriceTag price={item.price} className="text-[13px] sm:text-sm shrink-0" />
-                            </div>
-                            {item.description && (
-                              <p className="mt-1 pl-5 text-[11px] text-[#5C5650] leading-relaxed">
-                                {item.description}
-                              </p>
                             )}
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-baseline gap-2">
+                                <span className="shrink-0 self-center">
+                                  <DietaryMark dietary={item.dietary} withLabel={false} />
+                                </span>
+                                <span className="text-[14px] sm:text-[15px] font-medium text-[#161412] leading-snug">
+                                  {item.name}
+                                </span>
+                                <span
+                                  aria-hidden="true"
+                                  className="flex-1 min-w-[12px] border-b border-dotted border-[#161412]/25 translate-y-[-3px]"
+                                />
+                                <PriceTag price={item.price} className="text-[13px] sm:text-sm shrink-0" />
+                              </div>
+                              {item.description && (
+                                <p className="mt-1 pl-5 text-[11px] text-[#5C5650] leading-relaxed">
+                                  {item.description}
+                                </p>
+                              )}
+                            </div>
                           </li>
                         ))}
                       </ul>
@@ -381,7 +390,6 @@ export function MenuPage() {
 
       <Footer />
       <BackToTop />
-      <QrAudio />
     </div>
   );
 }

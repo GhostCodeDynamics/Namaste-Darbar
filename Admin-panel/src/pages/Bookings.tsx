@@ -34,6 +34,11 @@ const NEXT_ACTIONS: Record<BookingStatus, { status: BookingStatus; label: string
   cancelled: [{ status: 'new', label: 'Reopen', variant: 'secondary' }],
 };
 
+function formatGuestsLabel(guests: string): string {
+  const clean = guests.trim();
+  return /guest|group/i.test(clean) ? clean : `${clean} guests`;
+}
+
 function confirmMessage(booking: Booking) {
   return [
     `Namaste ${booking.name} ji! 🙏`,
@@ -41,7 +46,7 @@ function confirmMessage(booking: Booking) {
     `Aapki table booking Namaste Darbar, Tarapur par confirm ho gayi hai:`,
     `📅 ${formatDate(booking.date)}`,
     `🕐 ${booking.time}`,
-    `👥 ${booking.guests} guests`,
+    `👥 ${formatGuestsLabel(booking.guests)}`,
     booking.notes ? `📝 ${booking.notes}` : '',
     '',
     'Thoda late hone par isi number par batayein. Milte hain! 🍽️',
@@ -195,7 +200,7 @@ export function Bookings() {
                       </span>
                       <span className="inline-flex items-center gap-1">
                         <Users className="w-3.5 h-3.5" />
-                        {booking.guests} guests
+                        {formatGuestsLabel(booking.guests)}
                       </span>
                       <span className="tabular-nums">{booking.phone}</span>
                     </div>

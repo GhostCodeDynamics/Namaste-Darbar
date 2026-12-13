@@ -35,31 +35,26 @@ The two frontends need the backend URL, so the backend must exist first.
 
 | Key | Value | Notes |
 | --- | ----- | ----- |
-| `ADMIN_PASSWORD` | strong password | Only used the first time the DB is created |
+| `ADMIN_PASSWORD` | strong password | Only used the first time the DB is seeded |
 | `AUTH_SECRET` | 64 random hex chars | e.g. `openssl rand -hex 32` output |
+| `MONGODB_URI` | MongoDB Atlas connection string | Keeps menu, bookings, QR links, and gallery persistent |
+| `MONGODB_DB_NAME` | `namaste_darbar` | Database name inside MongoDB Atlas |
 | `QR_BASE_URL` | `https://namastedarbar.vercel.app/q` | NEVER change after QR codes are printed |
 | `CORS_ORIGINS` | `https://namastedarbar.vercel.app,https://<admin-app>.vercel.app` | Comma separated, no spaces |
-| `DATA_FILE` | `/var/data/db.json` | Only when a disk is mounted (see below) |
+| `IMAGEKIT_ID` | your ImageKit ID | e.g. `itidhtbzz` |
+| `IMAGEKIT_URL_ENDPOINT` | `https://ik.imagekit.io/<id>` | ImageKit CDN endpoint |
+| `IMAGEKIT_PUBLIC_KEY` | ImageKit public key | From ImageKit dashboard → Developer Options |
+| `IMAGEKIT_PRIVATE_KEY` | ImageKit private key | Keep secret on Render only |
 
 > Do **not** set `PORT` - Render provides it automatically.
 
-### Persistent data (IMPORTANT)
+### Persistent data (MongoDB + ImageKit)
 
-The backend stores data in a JSON file. Without a persistent disk every deploy/restart
-wipes bookings and menu edits.
-
-- Render → your service → **Disks** → Add Disk:
-  - Name: `data`
-  - Mount Path: `/var/data`
-  - Size: 1 GB
-- Set `DATA_FILE=/var/data/db.json` and redeploy.
-
-Without a disk the free instance works for testing, but menu edits and bookings
-reset whenever the service restarts.
+The backend uses **MongoDB** (`MONGODB_URI`) for menu, bookings, QR links, settings, and gallery metadata, and **ImageKit** for image uploads/CDN delivery. Because nothing critical is stored on the local disk, even Render's Free instance keeps all data safely across deploys and restarts (just make sure MongoDB Atlas Network Access allows `0.0.0.0/0` so Render's dynamic IPs can connect).
 
 ### Verify
 
-Open `https://<service>.onrender.com/api/health` → `{ "ok": true, ... }`
+Open `https://<service>.onrender.com/api/health` → `{ "ok": true, "db": "mongodb", "imagekit": true, ... }`
 
 ---
 

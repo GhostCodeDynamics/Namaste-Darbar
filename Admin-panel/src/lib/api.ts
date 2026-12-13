@@ -1,10 +1,12 @@
 import type {
   Booking,
   BookingStatus,
+  GalleryItem,
   Menu,
   Overview,
   QrLink,
   Settings,
+  UploadedImage,
 } from './types';
 
 const API_URL = (
@@ -30,12 +32,13 @@ export function apiUrl(path: string) {
 }
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
+  const isFormData = options.body instanceof FormData;
   let response: Response;
   try {
     response = await fetch(apiUrl(path), {
       ...options,
       headers: {
-        'Content-Type': 'application/json',
+        ...(isFormData ? {} : { 'Content-Type': 'application/json' }),
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
         ...(options.headers || {}),
       },
@@ -74,6 +77,39 @@ export const api = {
     request<{ ok: boolean; menu: Menu }>('/api/admin/menu', {
       method: 'PUT',
       body: JSON.stringify(menu),
+    }),
+
+  uploadImage: (file: File, folder: 'menu' | 'gallery' | 'general' = 'general') => {
+    const formData = new FormData();
+    formData.append('folder', folder);
+    formData.append('file', file);
+    return request<{ ok: boolean; image: UploadedImage }>('/api/admin/images/upload', {
+      method: 'POST',
+      body: formData,
+    });
+  },
+  deleteImage: (fileId: string) =>
+    request<{ ok: boolean }>(`/api/admin/images/${encodeURIComponent(fileId)}`, {
+      method: 'DELETE',
+    }),
+
+  getGallery: () => request<{ items: GalleryItem[] }>('/api/admin/gallery'),
+  createGalleryItem: (payload: {
+    title: string;
+    category: string;
+    caption: string;
+    url: string;
+    fileId: string;
+    width?: number | null;
+    height?: number | null;
+  }) =>
+    request<{ ok: boolean; item: GalleryItem }>('/api/admin/gallery', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  deleteGalleryItem: (id: string) =>
+    request<{ ok: boolean }>(`/api/admin/gallery/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
     }),
 
   getLinks: () => request<{ links: QrLink[] }>('/api/admin/links'),

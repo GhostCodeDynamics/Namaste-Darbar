@@ -10,6 +10,15 @@ export interface MenuItem {
   available: boolean;
   featured: boolean;
   description?: string;
+  imageUrl?: string;
+  imageFileId?: string;
+}
+
+export function imageKitSrc(url: string, transform = 'w-600,h-400,fo-auto'): string {
+  if (!url) return '';
+  if (!url.startsWith('https://ik.imagekit.io/')) return url;
+  const separator = url.includes('?') ? '&' : '?';
+  return `${url}${separator}tr=${transform}`;
 }
 
 export interface MenuCategory {

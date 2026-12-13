@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, QrCode } from 'lucide-react';
+import { markQrScan, preloadQrAudio } from '../components/QrAudio';
 import { API_BASE_URL } from '../data/menu';
 import { RESTAURANT_INFO } from '../data/restaurant';
+import { navigate } from '../lib/router';
 
 /** Offline fallbacks used only when the backend cannot be reached. */
 const FALLBACK_TARGETS: Record<string, string> = {
@@ -10,10 +12,31 @@ const FALLBACK_TARGETS: Record<string, string> = {
   book: '/#reservation',
 };
 
+function goToTarget(target: string) {
+  markQrScan();
+  try {
+    const url = new URL(target, window.location.origin);
+    if (url.origin === window.location.origin) {
+      navigate(url.pathname + url.search + url.hash);
+      return;
+    }
+    if (url.hostname === 'namastedarbar.vercel.app') {
+      url.searchParams.set('qr', '1');
+      window.location.replace(url.toString());
+      return;
+    }
+  } catch {
+    // Fall back to direct redirect below.
+  }
+  window.location.replace(target);
+}
+
 export function QrRedirect({ slug }: { slug: string }) {
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
+    preloadQrAudio();
+
     let cancelled = false;
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 4000);
@@ -25,19 +48,19 @@ export function QrRedirect({ slug }: { slug: string }) {
       .then((data: { target?: string }) => {
         if (cancelled) return;
         if (data.target) {
-          // Lets the destination page know the visit came from a QR code,
-          // so it can start the background music.
-          sessionStorage.setItem('nd_qr_scan', '1');
-          window.location.replace(data.target);
-        } else setFailed(true);
+          goToTarget(data.target);
+        } else {
+          setFailed(true);
+        }
       })
       .catch(() => {
         if (cancelled) return;
         const fallback = FALLBACK_TARGETS[slug];
         if (fallback) {
-          sessionStorage.setItem('nd_qr_scan', '1');
-          window.location.replace(fallback);
-        } else setFailed(true);
+          goToTarget(fallback);
+        } else {
+          setFailed(true);
+        }
       })
       .finally(() => window.clearTimeout(timer));
 
@@ -66,6 +89,7 @@ export function QrRedirect({ slug }: { slug: string }) {
             {fallback && (
               <a
                 href={fallback}
+                onClick={() => markQrScan()}
                 className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 text-sm font-semibold bg-[#C83226] hover:bg-[#A8241A] rounded-xl transition-colors"
               >
                 Continue <ArrowRight className="w-4 h-4" />
