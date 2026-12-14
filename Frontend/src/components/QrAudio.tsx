@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Music, Pause } from 'lucide-react';
+import { Pause, Play } from 'lucide-react';
 
 /**
  * Background music that plays ONCE when the visitor arrives through a QR code.
@@ -253,20 +253,20 @@ export function QrAudio({ hidden = false }: { hidden?: boolean }) {
       type="button"
       onClick={toggle}
       aria-label={playing ? 'Pause welcome music' : 'Play welcome music'}
-      className={`fixed left-4 ${
-        cartOpen ? 'bottom-[78px]' : 'bottom-4'
-      } z-40 inline-flex items-center gap-2 min-h-[42px] px-4 rounded-full text-xs font-semibold shadow-lg transition-all cursor-pointer ${
+      title={playing ? 'Pause music' : 'Play music'}
+      className={`fixed left-3.5 ${
+        cartOpen ? 'bottom-[78px]' : 'bottom-3.5'
+      } z-40 w-9 h-9 inline-flex items-center justify-center rounded-full shadow-md transition-all cursor-pointer ${
         playing
-          ? 'bg-[#161412] text-white ring-1 ring-white/15 hover:bg-black'
-          : 'bg-[#C83226] text-white ring-2 ring-[#D99B26]/80 hover:bg-[#A8241A]'
+          ? 'bg-[#161412]/85 text-white ring-1 ring-white/15 hover:bg-black'
+          : 'bg-[#C83226]/95 text-white ring-1 ring-[#D99B26]/80 hover:bg-[#A8241A]'
       }`}
     >
       {playing ? (
         <Pause className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
       ) : (
-        <Music className="w-3.5 h-3.5 shrink-0 animate-pulse" aria-hidden="true" />
+        <Play className="w-3.5 h-3.5 ml-0.5 shrink-0" aria-hidden="true" />
       )}
-      <span>{playing ? 'Pause music' : 'Tap to play music'}</span>
     </button>
   );
 }
