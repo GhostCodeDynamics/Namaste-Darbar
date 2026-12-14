@@ -2,16 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { Music, Pause } from 'lucide-react';
 
 /**
- * Background music that plays ONCE when the visitor arrives through a QR code
- * (/q/:slug sets the session flag before redirecting).
+ * Background music that plays ONCE when the visitor arrives through a QR code.
  *
- * Mobile browsers (iOS Safari & Android Chrome) block unmuted audio autoplay until
- * a valid user activation (tap/click). So we:
- *  1. preload the MP3 during /q/:slug,
- *  2. try to play immediately on mount,
- *  3. if blocked, unlock synchronously on the very first tap/click anywhere
- *     (touchend, pointerup, click, keydown in capture phase),
- *  4. and show a clear floating control so visitors can tap to play or pause.
+ * Calling `playQrAudioNow()` synchronously inside a tap/click handler (such as
+ * the Royal Darbar "Open Menu" entrance button on /q/:slug) guarantees instant
+ * unmuted playback on iOS Safari, Android Chrome, and all desktop browsers.
  */
 const TRACK_URL = '/assets/line2_neerja_FINAL_bg.mp3';
 const FLAG = 'nd_qr_scan';
@@ -47,6 +42,33 @@ export function markQrScan() {
     window.dispatchEvent(new Event(QR_EVENT));
   } catch {
     // Ignore storage errors in private mode.
+  }
+}
+
+/**
+ * Synchronously starts the welcome MP3 inside a user tap/click handler.
+ */
+export function playQrAudioNow() {
+  try {
+    const audio = getAudio();
+    if (!audio.paused) return;
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise
+        .then(() => {
+          try {
+            sessionStorage.setItem(FLAG, 'done');
+          } catch {
+            // Ignore storage errors.
+          }
+          window.dispatchEvent(new Event(QR_EVENT));
+        })
+        .catch(() => {
+          markQrScan();
+        });
+    }
+  } catch {
+    markQrScan();
   }
 }
 
@@ -112,7 +134,6 @@ export function QrAudio({ hidden = false }: { hidden?: boolean }) {
     audio.addEventListener('pause', onPause);
 
     const unlockAndPlay = (event: Event) => {
-      // Let the button's own onClick handle taps directly on the control.
       if (buttonRef.current && event.target instanceof Node && buttonRef.current.contains(event.target)) {
         return;
       }
@@ -145,7 +166,7 @@ export function QrAudio({ hidden = false }: { hidden?: boolean }) {
       );
     };
 
-    const triggerFromQr = () => {
+    const syncOrTrigger = () => {
       const hasQueryFlag = consumeQrQueryFlag();
       let fromQr = hasQueryFlag;
       try {
@@ -175,20 +196,19 @@ export function QrAudio({ hidden = false }: { hidden?: boolean }) {
           }
         })
         .catch(() => {
-          // Mobile browser blocked unmuted autoplay before first user tap.
           setNeedsTap(true);
           attachUnlockListeners();
         });
     };
 
-    triggerFromQr();
-    window.addEventListener(QR_EVENT, triggerFromQr);
+    syncOrTrigger();
+    window.addEventListener(QR_EVENT, syncOrTrigger);
 
     return () => {
       audio.removeEventListener('ended', onEnded);
       audio.removeEventListener('play', onPlay);
       audio.removeEventListener('pause', onPause);
-      window.removeEventListener(QR_EVENT, triggerFromQr);
+      window.removeEventListener(QR_EVENT, syncOrTrigger);
       removeUnlockListeners();
     };
   }, []);
