@@ -1,10 +1,15 @@
 import { useEffect, useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowRight, QrCode, Sparkles } from 'lucide-react';
+import { ArrowRight, QrCode, UtensilsCrossed } from 'lucide-react';
 import { BrandLogo } from '../components/BrandLogo';
 import { playQrAudioNow, preloadQrAudio } from '../components/QrAudio';
 import { API_BASE_URL } from '../data/menu';
 import { RESTAURANT_INFO } from '../data/restaurant';
+import heroBiryaniImg from '../assets/images/hero_royal_biryani_1796569031265.jpg';
+import curryNaanImg from '../assets/images/dish_butter_curry_naan_1796569030639.jpg';
+import tandooriPlatterImg from '../assets/images/dish_tandoori_starters_1796569029905.jpg';
+import gulabDessertImg from '../assets/images/dish_dessert_gulab.jpg';
+import mintCoolerImg from '../assets/images/dish_drinks_mint_cooler.jpg';
 import { AboutPage } from './AboutPage';
 import { ContactPage } from './ContactPage';
 import { GalleryPage } from './GalleryPage';
@@ -20,18 +25,21 @@ const FALLBACK_TARGETS: Record<string, string> = {
   book: '/reserve',
 };
 
-const CTA_BY_SLUG: Record<string, { label: string; subtitle: string }> = {
+const CTA_BY_SLUG: Record<string, { label: string; title: string; subtitle: string }> = {
   menu: {
-    label: 'Open Royal Menu',
-    subtitle: 'Handi Biryani, Tandoori Classics, Curries & Freshly Made Snacks',
+    label: 'Explore Menu & Order',
+    title: 'Fresh Flavors Await',
+    subtitle: 'Handi Dum Biryani, Smoky Tandoori Starters & Comforting Curries — crafted fresh for your table.',
   },
   book: {
     label: 'Reserve a Table',
-    subtitle: 'Book a welcoming family dining table at Namaste Darbar, Tarapur',
+    title: 'Your Table Awaits',
+    subtitle: 'Warm Indian hospitality and celebratory family dining at Namaste Darbar, Tarapur.',
   },
   review: {
     label: 'Share Your Review',
-    subtitle: 'Thank you for dining with us at Namaste Darbar, Tarapur',
+    title: 'Thank You for Dining',
+    subtitle: 'Every review helps our kitchen serve Tarapur with even greater warmth and flavor.',
   },
 };
 
@@ -106,8 +114,9 @@ export function QrRedirect({ slug }: { slug: string }) {
 
   const internalPath = useMemo(() => (target ? resolveInternalPath(target) : null), [target]);
   const copy = CTA_BY_SLUG[slug] || {
-    label: 'Enter Darbar',
-    subtitle: 'Taste the Royal Flavors of India · Tarapur, Bihar',
+    label: 'Explore Namaste Darbar',
+    title: 'Fresh Flavors Await',
+    subtitle: 'Authentic Mughlai, Tandoori & North Indian Dining · Tarapur, Bihar',
   };
 
   function handleEnter() {
@@ -118,7 +127,7 @@ export function QrRedirect({ slug }: { slug: string }) {
 
     const dest = target || FALLBACK_TARGETS[slug] || '/menu';
     const nextInternal = resolveInternalPath(dest);
-    const delay = prefersReducedMotion ? 220 : 900;
+    const delay = prefersReducedMotion ? 220 : 820;
 
     window.setTimeout(() => {
       if (nextInternal) {
@@ -140,8 +149,8 @@ export function QrRedirect({ slug }: { slug: string }) {
 
   if (failed && !target) {
     return (
-      <div className="min-h-[100dvh] bg-[#161412] text-white flex flex-col items-center justify-center px-4 sm:px-6 py-10 text-center overflow-x-clip">
-        <div className="w-16 h-16 rounded-2xl bg-white/[0.06] ring-1 ring-white/10 flex items-center justify-center mb-6">
+      <div className="min-h-[100dvh] bg-[#14100E] text-white flex flex-col items-center justify-center px-4 sm:px-6 py-10 text-center overflow-x-clip">
+        <div className="w-16 h-16 rounded-2xl bg-white/[0.06] flex items-center justify-center mb-6">
           <QrCode className="w-7 h-7 text-[#D99B26]" aria-hidden="true" />
         </div>
         <h1 className="font-serif text-2xl sm:text-3xl font-semibold">Ye QR link khul nahi paaya</h1>
@@ -151,7 +160,7 @@ export function QrRedirect({ slug }: { slug: string }) {
         <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
           <a
             href="/"
-            className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 text-sm font-semibold bg-[#C83226] hover:bg-[#A8241A] rounded-xl transition-colors"
+            className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 text-sm font-semibold bg-[#C83226] hover:bg-[#A8241A] rounded-full transition-colors"
           >
             Go to website <ArrowRight className="w-4 h-4" />
           </a>
@@ -160,105 +169,194 @@ export function QrRedirect({ slug }: { slug: string }) {
     );
   }
 
-  const doorDuration = prefersReducedMotion ? 0.2 : 0.85;
-  const doorEase: [number, number, number, number] = [0.76, 0, 0.24, 1];
+  const liftDuration = prefersReducedMotion ? 0.2 : 0.78;
+  const liftEase: [number, number, number, number] = [0.65, 0, 0.2, 1];
 
   return (
-    <div className="relative min-h-[100dvh] overflow-x-clip">
-      {/* Pre-render internal destination underneath so parting the Darbar doors reveals it seamlessly */}
+    <div className="relative min-h-[100dvh] overflow-x-clip bg-[#14100E]">
+      {/* Pre-render internal destination underneath for a seamless upward culinary reveal */}
       {opening && internalPath && (
         <motion.div
-          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0.4, scale: 0.985 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0.25, scale: 0.985, y: 18 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
         >
           {renderDestinationPage(internalPath)}
         </motion.div>
       )}
 
-      {/* Royal Darbar Parting Curtain / Palace Doors Overlay */}
-      <div
-        className={`fixed inset-0 z-50 overflow-hidden flex items-center justify-center ${
+      {/* Elegant Full-Bleed Culinary Showcase Overlay */}
+      <motion.div
+        initial={{ y: '0%', opacity: 1 }}
+        animate={opening ? { y: '-104%', opacity: 0.92 } : { y: '0%', opacity: 1 }}
+        transition={{ duration: liftDuration, ease: liftEase }}
+        className={`fixed inset-0 z-50 overflow-hidden flex flex-col items-center justify-center bg-[#14100E] text-white px-5 py-6 sm:py-10 ${
           opening ? 'pointer-events-none' : ''
         }`}
       >
-        {/* Left Royal Darbar Door */}
-        <motion.div
-          aria-hidden="true"
-          initial={{ x: '0%' }}
-          animate={{ x: opening ? '-102%' : '0%' }}
-          transition={{ duration: doorDuration, ease: doorEase }}
-          className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-br from-[#231412] via-[#171110] to-[#110D0C] border-r-2 border-[#D99B26]/80 shadow-[12px_0_40px_rgba(0,0,0,0.65)]"
-        >
-          {/* Ornamental Inner Palace Arch / Frame */}
-          <div className="absolute inset-3 sm:inset-5 border border-[#D99B26]/25 rounded-l-2xl pointer-events-none" />
-          <div className="absolute inset-y-6 right-3 w-[1px] bg-gradient-to-b from-transparent via-[#D99B26]/55 to-transparent" />
-          <div className="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-[#C83226]/20 blur-3xl pointer-events-none" />
-        </motion.div>
+        {/* Atmospheric blurred food backdrop — zero harsh lines or boxes */}
+        <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
+          <img
+            src={heroBiryaniImg}
+            alt=""
+            className="w-full h-full object-cover scale-110 blur-xl opacity-30 saturate-125"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#120E0C]/90 via-[#16110E]/75 to-[#100C0A]/95" />
+          <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[360px] sm:w-[540px] h-[360px] sm:h-[540px] rounded-full bg-[#D99B26]/12 blur-[110px]" />
+          <div className="absolute bottom-0 right-0 w-72 h-72 rounded-full bg-[#C83226]/15 blur-[100px]" />
+        </div>
 
-        {/* Right Royal Darbar Door */}
-        <motion.div
-          aria-hidden="true"
-          initial={{ x: '0%' }}
-          animate={{ x: opening ? '102%' : '0%' }}
-          transition={{ duration: doorDuration, ease: doorEase }}
-          className="absolute inset-y-0 right-0 w-1/2 bg-gradient-to-bl from-[#231412] via-[#171110] to-[#110D0C] border-l-2 border-[#D99B26]/80 shadow-[-12px_0_40px_rgba(0,0,0,0.65)]"
-        >
-          <div className="absolute inset-3 sm:inset-5 border border-[#D99B26]/25 rounded-r-2xl pointer-events-none" />
-          <div className="absolute inset-y-6 left-3 w-[1px] bg-gradient-to-b from-transparent via-[#D99B26]/55 to-transparent" />
-          <div className="absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-[#D99B26]/15 blur-3xl pointer-events-none" />
-        </motion.div>
+        <div className="relative z-10 w-full max-w-md mx-auto flex flex-col items-center text-center">
+          {/* Brand Signature Pill */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: -10 }}
+            animate={opening ? { opacity: 0, y: -18 } : { opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.07] backdrop-blur-md shadow-sm"
+          >
+            <BrandLogo size="sm" className="!w-7 !h-7 sm:!w-8 sm:!h-8" />
+            <span className="text-[11px] sm:text-xs font-medium tracking-[0.16em] uppercase text-[#F4E6D2]">
+              Namaste Darbar · Tarapur
+            </span>
+          </motion.div>
 
-        {/* Center Royal Seal, Greeting & Enter CTA */}
-        <motion.div
-          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12, scale: 0.96 }}
-          animate={
-            opening
-              ? { opacity: 0, scale: 1.06 }
-              : { opacity: 1, y: 0, scale: 1 }
-          }
-          transition={{ duration: opening ? 0.25 : 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="relative z-10 w-full max-w-sm mx-auto px-6 py-8 text-center text-white flex flex-col items-center"
-        >
-          <div className="p-1.5 rounded-full bg-gradient-to-b from-[#F2B84B]/50 to-[#D99B26]/15 shadow-[0_0_40px_rgba(217,155,38,0.28)]">
-            <BrandLogo size="lg" />
+          {/* Editorial Floating Food Medley — Clean Line-Free Dish Silhouettes */}
+          <div className="relative mt-5 sm:mt-7 w-full max-w-[330px] sm:max-w-[390px] h-[190px] sm:h-[245px] flex items-center justify-center select-none">
+            {/* Soft warm glow behind central plate */}
+            <div
+              aria-hidden="true"
+              className="absolute w-44 h-44 sm:w-56 sm:h-56 rounded-full bg-[#D99B26]/20 blur-3xl pointer-events-none"
+            />
+
+            {/* Left Dish Card — Smoky Tandoori */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, x: -24, rotate: -10, scale: 0.9 }}
+              animate={
+                opening
+                  ? { opacity: 0, x: -45, y: -24, rotate: -14, scale: 0.92 }
+                  : { opacity: 1, x: 0, y: 0, rotate: -7, scale: 1 }
+              }
+              transition={{ duration: 0.65, delay: opening ? 0 : 0.08, ease: [0.16, 1, 0.3, 1] }}
+              className="relative -mr-6 sm:-mr-8 mt-5 w-[104px] h-[126px] sm:w-[132px] sm:h-[160px] rounded-[26px] overflow-hidden shadow-[0_18px_38px_rgba(0,0,0,0.6)]"
+            >
+              <img
+                src={tandooriPlatterImg}
+                alt="Smoky Tandoori Platter"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+              <span className="absolute bottom-2 inset-x-2 text-[10px] font-medium text-white/95 truncate">
+                Tandoor
+              </span>
+            </motion.div>
+
+            {/* Centerpiece Dish — Royal Dum Biryani */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 20, scale: 0.9 }}
+              animate={
+                opening
+                  ? { opacity: 0, y: -32, scale: 1.06 }
+                  : { opacity: 1, y: 0, scale: 1 }
+              }
+              transition={{ duration: 0.7, delay: opening ? 0 : 0.03, ease: [0.16, 1, 0.3, 1] }}
+              className="relative z-20 w-[142px] h-[176px] sm:w-[178px] sm:h-[222px] rounded-full overflow-hidden shadow-[0_24px_54px_rgba(0,0,0,0.72)]"
+            >
+              <img
+                src={heroBiryaniImg}
+                alt="Royal Handi Dum Biryani"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+              <div className="absolute bottom-3.5 inset-x-2 flex flex-col items-center">
+                <span className="px-2.5 py-0.5 rounded-full bg-black/45 backdrop-blur-md text-[10px] font-semibold tracking-wider uppercase text-[#F5C563]">
+                  Chef&apos;s Kitchen
+                </span>
+              </div>
+            </motion.div>
+
+            {/* Right Dish Card — Curries & Garlic Naan */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, x: 24, rotate: 10, scale: 0.9 }}
+              animate={
+                opening
+                  ? { opacity: 0, x: 45, y: -24, rotate: 14, scale: 0.92 }
+                  : { opacity: 1, x: 0, y: 0, rotate: 7, scale: 1 }
+              }
+              transition={{ duration: 0.65, delay: opening ? 0 : 0.12, ease: [0.16, 1, 0.3, 1] }}
+              className="relative -ml-6 sm:-ml-8 mt-5 w-[104px] h-[126px] sm:w-[132px] sm:h-[160px] rounded-[26px] overflow-hidden shadow-[0_18px_38px_rgba(0,0,0,0.6)]"
+            >
+              <img
+                src={curryNaanImg}
+                alt="Rich Indian Curries & Garlic Naan"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+              <span className="absolute bottom-2 inset-x-2 text-[10px] font-medium text-white/95 truncate">
+                Rich Curries
+              </span>
+            </motion.div>
+
+            {/* Subtle Small Accent Food Bubbles */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.6 }}
+              animate={opening ? { opacity: 0, scale: 0.7 } : { opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: opening ? 0 : 0.2 }}
+              className="hidden sm:block absolute -left-2 top-3 w-12 h-12 rounded-full overflow-hidden shadow-lg"
+            >
+              <img src={mintCoolerImg} alt="Chilled Mocktails" className="w-full h-full object-cover" />
+            </motion.div>
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.6 }}
+              animate={opening ? { opacity: 0, scale: 0.7 } : { opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: opening ? 0 : 0.24 }}
+              className="hidden sm:block absolute -right-2 top-4 w-12 h-12 rounded-full overflow-hidden shadow-lg"
+            >
+              <img src={gulabDessertImg} alt="Indian Sweets" className="w-full h-full object-cover" />
+            </motion.div>
           </div>
 
-          <p className="mt-5 inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.26em] uppercase text-[#F2B84B]">
-            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Swagat Hai</span>
-            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-          </p>
-
-          <h1 className="font-serif text-3xl sm:text-4xl font-semibold mt-2 tracking-tight text-white">
-            Namaste Darbar
-          </h1>
-
-          <p className="text-xs uppercase tracking-[0.2em] text-white/55 mt-1.5">
-            {RESTAURANT_INFO.officialSubtitle}
-          </p>
-
-          <div className="w-28 h-[1px] bg-gradient-to-r from-transparent via-[#D99B26]/70 to-transparent my-5" />
-
-          <p className="text-sm text-white/80 leading-relaxed max-w-xs">
-            {copy.subtitle}
-          </p>
-
-          <button
-            type="button"
-            onClick={handleEnter}
-            disabled={opening || (resolving && !target)}
-            className="mt-7 w-full sm:w-auto inline-flex items-center justify-center gap-2.5 min-h-[52px] px-8 py-3.5 text-base font-semibold text-white bg-gradient-to-r from-[#C83226] to-[#B0261B] hover:from-[#D93B2E] hover:to-[#C83226] ring-1 ring-[#F2B84B]/60 rounded-2xl shadow-[0_10px_32px_rgba(200,50,38,0.45)] transition-all active:scale-[0.98] cursor-pointer disabled:opacity-70"
+          {/* Warm Editorial Headline & Subtitle — zero decorative horizontal rules */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+            animate={opening ? { opacity: 0, y: -16 } : { opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: opening ? 0 : 0.14, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-4 sm:mt-6 flex flex-col items-center"
           >
-            <span>{resolving && !target ? 'Loading…' : copy.label}</span>
-            <ArrowRight className="w-4 h-4 text-[#F2B84B]" aria-hidden="true" />
-          </button>
+            <h1 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-[#FCF8F2] leading-[1.12]">
+              {copy.title}
+            </h1>
+            <p className="mt-2.5 text-sm sm:text-[15px] text-[#E6DDD0]/80 leading-relaxed max-w-xs sm:max-w-sm">
+              {copy.subtitle}
+            </p>
+          </motion.div>
 
-          <p className="mt-4 text-[11px] text-white/45 tracking-wide">
-            Tarapur Main Market · Munger, Bihar
-          </p>
-        </motion.div>
-      </div>
+          {/* Sleek Tactile Action Pill */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+            animate={opening ? { opacity: 0, scale: 0.96 } : { opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: opening ? 0 : 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-6 sm:mt-8 w-full sm:w-auto flex flex-col items-center"
+          >
+            <button
+              type="button"
+              onClick={handleEnter}
+              disabled={opening || (resolving && !target)}
+              className="group w-full max-w-[290px] sm:w-auto inline-flex items-center justify-center gap-3 min-h-[52px] px-8 py-3.5 text-[15px] font-semibold text-white bg-gradient-to-r from-[#C83226] to-[#B0261B] hover:from-[#D93B2E] hover:to-[#C83226] rounded-full shadow-[0_14px_38px_-6px_rgba(200,50,38,0.6)] transition-all active:scale-[0.98] cursor-pointer disabled:opacity-70"
+            >
+              <UtensilsCrossed className="w-4 h-4 text-[#F6CA6E] shrink-0" aria-hidden="true" />
+              <span>{resolving && !target ? 'Opening kitchen…' : copy.label}</span>
+              <ArrowRight
+                className="w-4 h-4 text-white/90 transition-transform group-hover:translate-x-0.5 shrink-0"
+                aria-hidden="true"
+              />
+            </button>
+
+            <p className="mt-3.5 text-[11px] text-white/50 tracking-wide">
+              Open Daily · 11:00 AM – 11:00 PM
+            </p>
+          </motion.div>
+        </div>
+      </motion.div>
     </div>
   );
 }
