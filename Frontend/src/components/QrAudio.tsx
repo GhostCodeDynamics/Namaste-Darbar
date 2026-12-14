@@ -93,7 +93,17 @@ const UNLOCK_EVENTS = ['touchend', 'pointerup', 'click', 'keydown'] as const;
 export function QrAudio({ hidden = false }: { hidden?: boolean }) {
   const [playing, setPlaying] = useState(false);
   const [needsTap, setNeedsTap] = useState(false);
+  const [cartOpen, setCartOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    const onCartBar = (e: Event) => {
+      const detail = (e as CustomEvent<{ open?: boolean }>).detail;
+      setCartOpen(Boolean(detail?.open));
+    };
+    window.addEventListener('nd:cart-bar', onCartBar);
+    return () => window.removeEventListener('nd:cart-bar', onCartBar);
+  }, []);
 
   useEffect(() => {
     const audio = getAudio();
@@ -243,7 +253,9 @@ export function QrAudio({ hidden = false }: { hidden?: boolean }) {
       type="button"
       onClick={toggle}
       aria-label={playing ? 'Pause welcome music' : 'Play welcome music'}
-      className={`fixed left-4 bottom-4 z-40 inline-flex items-center gap-2 min-h-[42px] px-4 rounded-full text-xs font-semibold shadow-lg transition-all cursor-pointer ${
+      className={`fixed left-4 ${
+        cartOpen ? 'bottom-[78px]' : 'bottom-4'
+      } z-40 inline-flex items-center gap-2 min-h-[42px] px-4 rounded-full text-xs font-semibold shadow-lg transition-all cursor-pointer ${
         playing
           ? 'bg-[#161412] text-white ring-1 ring-white/15 hover:bg-black'
           : 'bg-[#C83226] text-white ring-2 ring-[#D99B26]/80 hover:bg-[#A8241A]'

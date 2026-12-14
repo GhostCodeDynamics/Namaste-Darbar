@@ -6,6 +6,7 @@ import {
   LogOut,
   QrCode,
   Settings,
+  ShoppingBag,
   UtensilsCrossed,
 } from 'lucide-react';
 import { getToken, setToken } from './lib/api';
@@ -15,12 +16,14 @@ import { MenuManager } from './pages/MenuManager';
 import { GalleryManager } from './pages/GalleryManager';
 import { QrLinks } from './pages/QrLinks';
 import { Bookings } from './pages/Bookings';
+import { Orders } from './pages/Orders';
 import { SettingsPage } from './pages/SettingsPage';
 
-export type PageId = 'dashboard' | 'menu' | 'gallery' | 'qr' | 'bookings' | 'settings';
+export type PageId = 'dashboard' | 'orders' | 'menu' | 'gallery' | 'qr' | 'bookings' | 'settings';
 
 const NAV: { id: PageId; label: string; short: string; icon: typeof LayoutDashboard }[] = [
   { id: 'dashboard', label: 'Dashboard', short: 'Home', icon: LayoutDashboard },
+  { id: 'orders', label: 'Orders', short: 'Orders', icon: ShoppingBag },
   { id: 'menu', label: 'Menu Manager', short: 'Menu', icon: UtensilsCrossed },
   { id: 'gallery', label: 'Gallery Photos', short: 'Photos', icon: ImageIcon },
   { id: 'qr', label: 'QR & Links', short: 'QR', icon: QrCode },
@@ -119,6 +122,7 @@ export default function App() {
       <main className="flex-1 min-w-0 pb-24 lg:pb-8">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 lg:py-8 min-w-0">
           {page === 'dashboard' && <Dashboard onNavigate={setPage} />}
+          {page === 'orders' && <Orders />}
           {page === 'menu' && <MenuManager />}
           {page === 'gallery' && <GalleryManager />}
           {page === 'qr' && <QrLinks />}
@@ -132,14 +136,14 @@ export default function App() {
         aria-label="Admin sections"
         className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-black/[0.08] safe-bottom"
       >
-        <div className="grid grid-cols-6">
+        <div className="flex overflow-x-auto no-scrollbar">
           {NAV.map(({ id, short, icon: Icon }) => (
             <button
               key={id}
               type="button"
               onClick={() => setPage(id)}
               aria-current={page === id ? 'page' : undefined}
-              className={`flex flex-col items-center gap-1 py-2.5 min-h-[56px] text-[10px] font-semibold transition-colors cursor-pointer ${
+              className={`flex-1 min-w-[54px] flex flex-col items-center gap-1 py-2.5 min-h-[56px] text-[10px] font-semibold transition-colors cursor-pointer ${
                 page === id ? 'text-[#C83226]' : 'text-[#5C5650]'
               }`}
             >

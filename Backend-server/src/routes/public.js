@@ -3,6 +3,7 @@ import QRCode from 'qrcode';
 import { isImageKitConfigured } from '../imagekit.js';
 import {
   createBooking,
+  createOrder,
   findLink,
   getDbMode,
   getMenu,
@@ -157,6 +158,83 @@ router.post(
 
     await createBooking(booking);
     res.status(201).json({ ok: true, booking });
+  }),
+);
+
+/* ------------------------------- Orders ------------------------------ */
+
+const ORDER_TYPES = new Set(['dine-in', 'takeaway', 'delivery']);
+
+router.post(
+  '/orders',
+  asyncHandler(async (req, res) => {
+    const body = req.body || {};
+    const customerName = String(body.customerName || body.name || '').trim();
+    const phone = String(body.phone || '').trim();
+    const orderType = ORDER_TYPES.has(body.orderType) ? body.orderType : 'dine-in';
+    const tableOrAddress = String(body.tableOrAddress || '').trim().slice(0, 200);
+    const date = String(body.date || '').trim();
+    const time = String(body.time || '').trim();
+    const specialRequest = String(body.specialRequest || body.notes || '')
+      .trim()
+      .slice(0, 500);
+    const rawItems = Array.isArray(body.items) ? body.items : [];
+
+    const errors = [];
+    if (customerName.length < 2 || customerName.length > 80) {
+      errors.push('Please enter a valid customer name.');
+    }
+    if (!PHONE_RE.test(phone)) errors.push('Please enter a valid phone number.');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) errors.push('Please pick a valid date.');
+    if (!time) errors.push('Please pick a time.');
+    if (rawItems.length === 0) errors.push('Please add at least one dish to your order.');
+    if (errors.length) return res.status(400).json({ error: errors.join(' ') });
+
+    const items = [];
+    for (const entry of rawItems.slice(0, 50)) {
+      const name = String(entry?.name || '').trim();
+      const quantity = Math.min(99, Math.max(1, parseInt(entry?.quantity, 10) || 1));
+      const unitPrice = Math.max(0, Number(entry?.unitPrice) || 0);
+      const priceLabel = String(entry?.priceLabel || (unitPrice > 0 ? `₹${unitPrice}` : 'Ask')).trim();
+      const variant = String(entry?.variant || '').trim();
+      if (!name) continue;
+      items.push({
+        itemId: String(entry?.itemId || '').trim(),
+        name,
+        variant,
+        unitPrice,
+        priceLabel,
+        quantity,
+        lineTotal: unitPrice * quantity,
+      });
+    }
+
+    if (items.length === 0) {
+      return res.status(400).json({ error: 'Please add valid dishes to your order.' });
+    }
+
+    const totalAmount = items.reduce((sum, item) => sum + item.lineTotal, 0);
+    const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
+
+    const order = {
+      id: `ord_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`,
+      customerName,
+      phone,
+      orderType,
+      tableOrAddress,
+      date,
+      time,
+      specialRequest,
+      items,
+      itemCount,
+      totalAmount,
+      status: 'new',
+      source: String(body.source || 'menu').trim(),
+      createdAt: new Date().toISOString(),
+    };
+
+    await createOrder(order);
+    res.status(201).json({ ok: true, order });
   }),
 );
 

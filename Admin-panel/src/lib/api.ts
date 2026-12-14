@@ -1,8 +1,10 @@
 import type {
   Booking,
   BookingStatus,
+  FoodOrder,
   GalleryItem,
   Menu,
+  OrderStatus,
   Overview,
   QrLink,
   Settings,
@@ -137,6 +139,18 @@ export const api = {
     }),
   deleteBooking: (id: string) =>
     request<{ ok: boolean }>(`/api/admin/bookings/${id}`, { method: 'DELETE' }),
+
+  getOrders: (status?: OrderStatus | 'all') =>
+    request<{ orders: FoodOrder[] }>(
+      `/api/admin/orders${status && status !== 'all' ? `?status=${status}` : ''}`,
+    ),
+  updateOrder: (id: string, status: OrderStatus) =>
+    request<{ ok: boolean; order: FoodOrder }>(`/api/admin/orders/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status }),
+    }),
+  deleteOrder: (id: string) =>
+    request<{ ok: boolean }>(`/api/admin/orders/${id}`, { method: 'DELETE' }),
 
   getSettings: () => request<Settings>('/api/admin/settings'),
   saveSettings: (settings: Partial<Settings>) =>

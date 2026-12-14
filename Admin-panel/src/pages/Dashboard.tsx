@@ -3,21 +3,22 @@ import {
   ArrowRight,
   CalendarCheck,
   ChevronRight,
-  QrCode,
   RefreshCw,
   ScanLine,
+  ShoppingBag,
   Soup,
   UtensilsCrossed,
 } from 'lucide-react';
 import type { PageId } from '../App';
 import { api } from '../lib/api';
 import { formatDateTime } from '../lib/format';
-import type { Booking, Overview } from '../lib/types';
+import type { Booking, FoodOrder, Overview } from '../lib/types';
 import { Banner, Button, Card, Spinner, StatusBadge } from '../components/ui';
 
 export function Dashboard({ onNavigate }: { onNavigate: (page: PageId) => void }) {
   const [overview, setOverview] = useState<Overview | null>(null);
   const [recentBookings, setRecentBookings] = useState<Booking[]>([]);
+  const [recentOrders, setRecentOrders] = useState<FoodOrder[]>([]);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
 
@@ -25,9 +26,14 @@ export function Dashboard({ onNavigate }: { onNavigate: (page: PageId) => void }
     setLoading(true);
     setError('');
     try {
-      const [ov, bookings] = await Promise.all([api.overview(), api.getBookings()]);
+      const [ov, bookings, ordersRes] = await Promise.all([
+        api.overview(),
+        api.getBookings(),
+        api.getOrders().catch(() => ({ orders: [] as FoodOrder[] })),
+      ]);
       setOverview(ov);
       setRecentBookings(bookings.bookings.slice(0, 4));
+      setRecentOrders(ordersRes.orders.slice(0, 4));
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not load dashboard.');
     } finally {
@@ -43,11 +49,11 @@ export function Dashboard({ onNavigate }: { onNavigate: (page: PageId) => void }
 
   const stats = [
     {
-      label: 'Menu items',
-      value: overview?.items ?? '—',
-      hint: `${overview?.categories ?? '—'} categories`,
-      icon: UtensilsCrossed,
-      page: 'menu' as PageId,
+      label: 'New orders',
+      value: overview?.ordersByStatus?.new ?? 0,
+      hint: `${overview?.orders ?? 0} total orders`,
+      icon: ShoppingBag,
+      page: 'orders' as PageId,
     },
     {
       label: 'New bookings',
@@ -57,18 +63,18 @@ export function Dashboard({ onNavigate }: { onNavigate: (page: PageId) => void }
       page: 'bookings' as PageId,
     },
     {
+      label: 'Menu items',
+      value: overview?.items ?? '—',
+      hint: `${overview?.categories ?? '—'} categories`,
+      icon: UtensilsCrossed,
+      page: 'menu' as PageId,
+    },
+    {
       label: 'QR scans',
       value: totalScans,
       hint: `${overview?.links.length ?? 0} active QR codes`,
       icon: ScanLine,
       page: 'qr' as PageId,
-    },
-    {
-      label: 'Menu updated',
-      value: '',
-      hint: formatDateTime(overview?.menuUpdatedAt),
-      icon: RefreshCw,
-      page: 'menu' as PageId,
     },
   ];
 
@@ -117,45 +123,51 @@ export function Dashboard({ onNavigate }: { onNavigate: (page: PageId) => void }
           </div>
 
           <div className="grid lg:grid-cols-2 gap-4 sm:gap-6">
-            {/* QR links */}
+            {/* Recent orders */}
             <Card className="p-5 sm:p-6">
               <div className="flex items-center justify-between gap-3 mb-4">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-9 h-9 rounded-xl bg-[#D99B26]/15 text-[#8A5E05] flex items-center justify-center">
-                    <QrCode className="w-4.5 h-4.5" />
+                  <span className="w-9 h-9 rounded-xl bg-[#C83226]/10 text-[#C83226] flex items-center justify-center">
+                    <ShoppingBag className="w-4.5 h-4.5" />
                   </span>
                   <div>
-                    <h2 className="font-serif text-lg font-semibold leading-tight">QR &amp; Links</h2>
-                    <p className="text-[11px] text-[#5C5650]">QR kabhi nahi badalta - link badal sakta hai</p>
+                    <h2 className="font-serif text-lg font-semibold leading-tight">Recent Orders</h2>
+                    <p className="text-[11px] text-[#5C5650]">Menu page se aaye latest food orders</p>
                   </div>
                 </div>
-                <Button variant="ghost" size="sm" onClick={() => onNavigate('qr')}>
-                  Manage <ChevronRight className="w-3.5 h-3.5" />
+                <Button variant="ghost" size="sm" onClick={() => onNavigate('orders')}>
+                  All <ChevronRight className="w-3.5 h-3.5" />
                 </Button>
               </div>
 
-              <ul className="space-y-2.5">
-                {(overview?.links || []).map((link) => (
-                  <li
-                    key={link.slug}
-                    className="flex items-center gap-3 p-2.5 rounded-xl bg-[#FAFAF8] border border-black/[0.05]"
-                  >
-                    <img
-                      src={`${import.meta.env.VITE_API_URL || 'http://localhost:4000'}/api/qr/${link.slug}?size=128`}
-                      alt={`QR code for ${link.label}`}
-                      className="w-10 h-10 rounded-md bg-white p-0.5 border border-black/[0.06]"
-                      loading="lazy"
-                    />
-                    <div className="min-w-0 flex-1">
-                      <p className="text-xs font-semibold truncate">{link.label}</p>
-                      <p className="text-[11px] text-[#5C5650] truncate">{link.target}</p>
-                    </div>
-                    <span className="text-[10px] font-semibold text-[#5C5650] bg-white border border-black/[0.07] rounded-md px-1.5 py-0.5 tabular-nums shrink-0">
-                      {link.scans} scans
-                    </span>
-                  </li>
-                ))}
-              </ul>
+              {recentOrders.length === 0 ? (
+                <div className="py-8 text-center">
+                  <ShoppingBag className="w-6 h-6 mx-auto text-[#5C5650]/50" />
+                  <p className="mt-2 text-sm text-[#5C5650]">Abhi koi food order nahi aaya hai.</p>
+                </div>
+              ) : (
+                <ul className="space-y-2.5">
+                  {recentOrders.map((order) => (
+                    <li
+                      key={order.id}
+                      className="flex items-center gap-3 p-2.5 rounded-xl bg-[#FAFAF8] border border-black/[0.05]"
+                    >
+                      <span className="w-9 h-9 rounded-full bg-white border border-black/[0.07] flex items-center justify-center font-serif text-sm font-semibold text-[#C83226] shrink-0">
+                        {order.customerName.charAt(0).toUpperCase()}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs font-semibold truncate">
+                          {order.customerName} · ₹{order.totalAmount}
+                        </p>
+                        <p className="text-[11px] text-[#5C5650] truncate">
+                          {order.itemCount} items · {order.date} {order.time}
+                        </p>
+                      </div>
+                      <StatusBadge status={order.status} />
+                    </li>
+                  ))}
+                </ul>
+              )}
             </Card>
 
             {/* Recent bookings */}

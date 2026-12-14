@@ -91,6 +91,54 @@ export const WHATSAPP_MESSAGES = {
     lines.push('', 'Please confirm table availability. Thank you!');
     return lines.join('\n');
   },
+  foodOrder: (details: {
+    orderId?: string;
+    customerName: string;
+    phone: string;
+    orderType: 'dine-in' | 'takeaway' | 'delivery';
+    tableOrAddress: string;
+    date: string;
+    time: string;
+    specialRequest: string;
+    totalAmount: number;
+    items: {
+      name: string;
+      variant?: string;
+      priceLabel: string;
+      quantity: number;
+      lineTotal: number;
+    }[];
+  }) => {
+    const typeLabel =
+      details.orderType === 'dine-in'
+        ? 'Dine-In'
+        : details.orderType === 'takeaway'
+          ? 'Takeaway'
+          : 'Home Delivery';
+    const lines = [
+      'Hello Namaste Darbar! I would like to place a food order:',
+      ...(details.orderId ? [`• Order ID: ${details.orderId}`] : []),
+      `• Name: ${details.customerName}`,
+      `• Phone: ${details.phone}`,
+      `• Order Type: ${typeLabel}${details.tableOrAddress.trim() ? ` (${details.tableOrAddress.trim()})` : ''}`,
+      `• Date & Time: ${details.date} · ${details.time}`,
+      '',
+      '*Ordered Items:*',
+      ...details.items.map(
+        (item) =>
+          `• ${item.quantity}× ${item.name}${item.variant ? ` (${item.variant})` : ''} @ ${item.priceLabel} = ${
+            item.lineTotal > 0 ? `₹${item.lineTotal}` : item.priceLabel
+          }`,
+      ),
+      '',
+      `*Total Amount: ₹${details.totalAmount}*`,
+    ];
+    if (details.specialRequest.trim()) {
+      lines.push(`• Special Request: ${details.specialRequest.trim()}`);
+    }
+    lines.push('', 'Please confirm my order. Thank you!');
+    return lines.join('\n');
+  },
 };
 
 export const RESTAURANT_SERVICES: RestaurantService[] = [

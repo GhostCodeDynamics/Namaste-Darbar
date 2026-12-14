@@ -13,6 +13,7 @@ import {
   deleteBooking,
   deleteGalleryItem,
   deleteLink,
+  deleteOrder,
   findLink,
   getAdminPasswordHash,
   getDbMode,
@@ -23,10 +24,12 @@ import {
   listBookings,
   listGallery,
   listLinks,
+  listOrders,
   saveMenu,
   setAdminPasswordHash,
   updateBookingStatus,
   updateLink,
+  updateOrderStatus,
   updateSettings,
   verifyPassword,
 } from '../store.js';
@@ -408,6 +411,45 @@ router.delete(
   asyncHandler(async (req, res) => {
     const removed = await deleteBooking(req.params.id);
     if (!removed) return res.status(404).json({ error: 'Booking not found.' });
+    res.json({ ok: true });
+  }),
+);
+
+/* ------------------------------ Orders ------------------------------- */
+
+const ORDER_STATUSES = new Set(['new', 'preparing', 'ready', 'completed', 'cancelled']);
+
+router.get(
+  '/orders',
+  requireAdmin,
+  asyncHandler(async (req, res) => {
+    const status = req.query.status;
+    const validStatus = typeof status === 'string' && ORDER_STATUSES.has(status) ? status : undefined;
+    const orders = await listOrders(validStatus);
+    res.json({ orders });
+  }),
+);
+
+router.patch(
+  '/orders/:id',
+  requireAdmin,
+  asyncHandler(async (req, res) => {
+    const { status } = req.body || {};
+    if (!ORDER_STATUSES.has(status)) {
+      return res.status(400).json({ error: 'Invalid order status.' });
+    }
+    const order = await updateOrderStatus(req.params.id, status);
+    if (!order) return res.status(404).json({ error: 'Order not found.' });
+    res.json({ ok: true, order });
+  }),
+);
+
+router.delete(
+  '/orders/:id',
+  requireAdmin,
+  asyncHandler(async (req, res) => {
+    const removed = await deleteOrder(req.params.id);
+    if (!removed) return res.status(404).json({ error: 'Order not found.' });
     res.json({ ok: true });
   }),
 );

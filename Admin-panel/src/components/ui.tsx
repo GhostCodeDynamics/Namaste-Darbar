@@ -116,7 +116,10 @@ export function DietaryBadge({ dietary }: { dietary: Dietary }) {
 export function StatusBadge({ status }: { status: string }) {
   const colors: Record<string, string> = {
     new: 'bg-[#D99B26]/15 text-[#8A5E05] border-[#D99B26]/40',
+    preparing: 'bg-amber-500/15 text-amber-800 border-amber-500/35',
+    ready: 'bg-emerald-500/15 text-emerald-800 border-emerald-500/35',
     confirmed: 'bg-[#157347]/10 text-[#157347] border-[#157347]/30',
+    completed: 'bg-[#161412]/10 text-[#161412] border-black/20',
     seated: 'bg-[#161412]/8 text-[#161412] border-black/20',
     cancelled: 'bg-[#C83226]/10 text-[#C83226] border-[#C83226]/30',
   };

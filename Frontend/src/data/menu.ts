@@ -1,4 +1,12 @@
 import fallbackMenu from './menu.json';
+import curryImg from '../assets/images/dish_butter_curry_naan_1796569030639.jpg';
+import dessertImg from '../assets/images/dish_dessert_gulab.jpg';
+import drinksImg from '../assets/images/dish_drinks_mint_cooler.jpg';
+import rollsImg from '../assets/images/dish_street_rolls_momos_1796569030773.jpg';
+import tandooriImg from '../assets/images/dish_tandoori_starters_1796569029905.jpg';
+import feastImg from '../assets/images/gallery_family_feast_1796569030895.jpg';
+import biryaniImg from '../assets/images/hero_royal_biryani_1796569031265.jpg';
+import tableImg from '../assets/images/about_royal_family_table_1796570582228.jpg';
 
 export type Dietary = 'veg' | 'non-veg' | 'egg';
 
@@ -14,13 +22,6 @@ export interface MenuItem {
   imageFileId?: string;
 }
 
-export function imageKitSrc(url: string, transform = 'w-600,h-400,fo-auto'): string {
-  if (!url) return '';
-  if (!url.startsWith('https://ik.imagekit.io/')) return url;
-  const separator = url.includes('?') ? '&' : '?';
-  return `${url}${separator}tr=${transform}`;
-}
-
 export interface MenuCategory {
   id: string;
   name: string;
@@ -32,6 +33,87 @@ export interface Menu {
   updatedAt?: string;
   note?: string;
   categories: MenuCategory[];
+}
+
+export interface PriceVariant {
+  key: string;
+  label: string;
+  unitPrice: number;
+  priceLabel: string;
+}
+
+export function imageKitSrc(url: string, transform = 'w-600,h-400,fo-auto'): string {
+  if (!url) return '';
+  if (!url.startsWith('https://ik.imagekit.io/')) return url;
+  const separator = url.includes('?') ? '&' : '?';
+  return `${url}${separator}tr=${transform}`;
+}
+
+const CATEGORY_IMAGES: Record<string, string> = {
+  soup: tableImg,
+  starter: tandooriImg,
+  pakora: rollsImg,
+  roll: rollsImg,
+  'burger-and-fries': rollsImg,
+  pasta: rollsImg,
+  '65': tandooriImg,
+  chowmein: rollsImg,
+  chinese: tandooriImg,
+  'chinese-combo': rollsImg,
+  tandoor: tandooriImg,
+  'tawa-junction': curryImg,
+  breakfast: curryImg,
+  veg: curryImg,
+  'paneer-junction': curryImg,
+  'non-veg': '/assets/menu-hero-bg.jpg',
+  daal: curryImg,
+  biryani: '/assets/aistudio/image_19f25069.png',
+  rice: biryaniImg,
+  thali: feastImg,
+  raita: tableImg,
+  salad: feastImg,
+  papad: tableImg,
+  dessert: dessertImg,
+  drink: drinksImg,
+};
+
+export function getDishImage(item: MenuItem, categoryId?: string): string {
+  if (item.imageUrl) {
+    return imageKitSrc(item.imageUrl, 'w-240,h-240,fo-auto');
+  }
+  return (categoryId && CATEGORY_IMAGES[categoryId]) || biryaniImg;
+}
+
+export function parsePriceVariants(price: string): PriceVariant[] {
+  const clean = (price || '').trim();
+  if (!clean) {
+    return [{ key: 'ask', label: '', unitPrice: 0, priceLabel: 'Ask' }];
+  }
+  const parts = clean
+    .split('/')
+    .map((part) => part.trim())
+    .filter(Boolean);
+  if (parts.length <= 1) {
+    const num = Number(parts[0]?.replace(/[^0-9.]/g, '') || 0);
+    return [
+      {
+        key: 'std',
+        label: '',
+        unitPrice: Number.isFinite(num) ? num : 0,
+        priceLabel: num > 0 ? `₹${parts[0]}` : parts[0] || 'Ask',
+      },
+    ];
+  }
+  const labels = ['Full / Dry', 'Half / Gravy'];
+  return parts.map((part, index) => {
+    const num = Number(part.replace(/[^0-9.]/g, '') || 0);
+    return {
+      key: index === 0 ? 'full' : `opt-${index}`,
+      label: labels[index] || `Option ${index + 1}`,
+      unitPrice: Number.isFinite(num) ? num : 0,
+      priceLabel: num > 0 ? `₹${part}` : part,
+    };
+  });
 }
 
 /**

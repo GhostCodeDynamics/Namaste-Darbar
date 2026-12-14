@@ -82,6 +82,7 @@ function createInitialDb() {
     menu: readMenuSeed(),
     links: defaultLinks(now),
     bookings: [],
+    orders: [],
     gallery: [],
     settings: defaultSettings(),
   };
@@ -148,6 +149,7 @@ function collections() {
     menu: mongoDb.collection('menu'),
     links: mongoDb.collection('links'),
     bookings: mongoDb.collection('bookings'),
+    orders: mongoDb.collection('orders'),
     gallery: mongoDb.collection('gallery'),
   };
 }
@@ -217,6 +219,8 @@ export async function initDb() {
       cols.links.createIndex({ slug: 1 }, { unique: true }),
       cols.bookings.createIndex({ id: 1 }, { unique: true }),
       cols.bookings.createIndex({ createdAt: -1 }),
+      cols.orders.createIndex({ id: 1 }, { unique: true }),
+      cols.orders.createIndex({ createdAt: -1 }),
       cols.gallery.createIndex({ id: 1 }, { unique: true }),
       cols.gallery.createIndex({ order: 1, createdAt: -1 }),
     ]);
@@ -500,12 +504,75 @@ export async function updateSettings(patch) {
   return next;
 }
 
+/* --------------------------------- Orders -------------------------------- */
+
+export async function listOrders(status) {
+  if (!mongoUri()) {
+    const all = getJsonDb().orders || [];
+    return status ? all.filter((o) => o.status === status) : all;
+  }
+  await initDb();
+  const filter = status ? { status } : {};
+  const docs = await collections().orders.find(filter).sort({ createdAt: -1 }).toArray();
+  return docs.map(stripMongoId);
+}
+
+export async function createOrder(order) {
+  if (!mongoUri()) {
+    updateJsonDb((db) => {
+      if (!Array.isArray(db.orders)) db.orders = [];
+      db.orders.unshift(order);
+      if (db.orders.length > 2000) db.orders.length = 2000;
+    });
+    return order;
+  }
+  await initDb();
+  await collections().orders.insertOne({ ...order });
+  return order;
+}
+
+export async function updateOrderStatus(id, status) {
+  const updatedAt = new Date().toISOString();
+  if (!mongoUri()) {
+    return updateJsonDb((db) => {
+      const found = (db.orders || []).find((entry) => entry.id === id);
+      if (!found) return null;
+      found.status = status;
+      found.updatedAt = updatedAt;
+      return found;
+    });
+  }
+  await initDb();
+  const res = await collections().orders.findOneAndUpdate(
+    { id },
+    { $set: { status, updatedAt } },
+    { returnDocument: 'after' },
+  );
+  return stripMongoId(res);
+}
+
+export async function deleteOrder(id) {
+  if (!mongoUri()) {
+    return updateJsonDb((db) => {
+      const list = db.orders || [];
+      const idx = list.findIndex((o) => o.id === id);
+      if (idx === -1) return false;
+      list.splice(idx, 1);
+      return true;
+    });
+  }
+  await initDb();
+  const res = await collections().orders.deleteOne({ id });
+  return res.deletedCount > 0;
+}
+
 /* -------------------------------- Overview ------------------------------- */
 
 export async function getOverview() {
-  const [menu, bookings, links, gallery] = await Promise.all([
+  const [menu, bookings, orders, links, gallery] = await Promise.all([
     getMenu(),
     listBookings(),
+    listOrders(),
     listLinks(),
     listGallery(),
   ]);
@@ -514,11 +581,17 @@ export async function getOverview() {
   for (const booking of bookings) {
     bookingsByStatus[booking.status] = (bookingsByStatus[booking.status] || 0) + 1;
   }
+  const ordersByStatus = { new: 0, preparing: 0, ready: 0, completed: 0, cancelled: 0 };
+  for (const order of orders) {
+    ordersByStatus[order.status] = (ordersByStatus[order.status] || 0) + 1;
+  }
   return {
     categories: menu.categories.length,
     items: itemCount,
     bookings: bookings.length,
     bookingsByStatus,
+    orders: orders.length,
+    ordersByStatus,
     links: links.map(({ slug, label, target, scans }) => ({ slug, label, target, scans })),
     galleryCount: gallery.length,
     menuUpdatedAt: menu.updatedAt,

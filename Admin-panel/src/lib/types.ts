@@ -84,11 +84,44 @@ export interface Settings {
   address: string;
 }
 
+export type OrderStatus = 'new' | 'preparing' | 'ready' | 'completed' | 'cancelled';
+export type OrderType = 'dine-in' | 'takeaway' | 'delivery';
+
+export interface OrderItem {
+  itemId?: string;
+  name: string;
+  variant?: string;
+  unitPrice: number;
+  priceLabel: string;
+  quantity: number;
+  lineTotal: number;
+}
+
+export interface FoodOrder {
+  id: string;
+  customerName: string;
+  phone: string;
+  orderType: OrderType;
+  tableOrAddress: string;
+  date: string;
+  time: string;
+  specialRequest: string;
+  items: OrderItem[];
+  itemCount: number;
+  totalAmount: number;
+  status: OrderStatus;
+  source?: string;
+  createdAt: string;
+  updatedAt?: string;
+}
+
 export interface Overview {
   categories: number;
   items: number;
   bookings: number;
   bookingsByStatus: Record<string, number>;
+  orders?: number;
+  ordersByStatus?: Record<string, number>;
   links: { slug: string; label: string; target: string; scans: number }[];
   galleryCount?: number;
   menuUpdatedAt?: string;
