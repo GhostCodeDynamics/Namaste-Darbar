@@ -11,8 +11,15 @@ import type {
   UploadedImage,
 } from './types';
 
+const DEFAULT_API_URL =
+  typeof window !== 'undefined' &&
+  window.location.hostname !== 'localhost' &&
+  window.location.hostname !== '127.0.0.1'
+    ? 'https://namaste-darbar-api.onrender.com'
+    : 'http://localhost:4000';
+
 const API_URL = (
-  (import.meta.env.VITE_API_URL as string | undefined) || 'http://localhost:4000'
+  (import.meta.env.VITE_API_URL as string | undefined)?.trim() || DEFAULT_API_URL
 ).replace(/\/+$/, '');
 
 const TOKEN_KEY = 'nd_admin_token';

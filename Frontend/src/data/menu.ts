@@ -122,8 +122,15 @@ export function parsePriceVariants(price: string): PriceVariant[] {
  */
 export const FALLBACK_MENU = fallbackMenu as Menu;
 
+const DEFAULT_API_URL =
+  typeof window !== 'undefined' &&
+  window.location.hostname !== 'localhost' &&
+  window.location.hostname !== '127.0.0.1'
+    ? 'https://namaste-darbar-api.onrender.com'
+    : 'http://localhost:4000';
+
 export const API_BASE_URL = (
-  (import.meta.env.VITE_API_URL as string | undefined) || 'http://localhost:4000'
+  (import.meta.env.VITE_API_URL as string | undefined)?.trim() || DEFAULT_API_URL
 ).replace(/\/+$/, '');
 
 export async function fetchMenu(signal?: AbortSignal): Promise<Menu> {
